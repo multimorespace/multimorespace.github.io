@@ -12,6 +12,8 @@ test('both catalog languages have every scoped app and exact Play destinations',
   const packageIds=[...html.matchAll(/play\.google\.com\/store\/apps\/details\?id=([\w.]+)/g)].map(m=>m[1]);
   assert.deepEqual(packageIds.sort(),apps.flatMap(a=>a.id?[a.id]:[]).sort());
   assert.equal(new Set(packageIds).size,packageIds.length);
+  assert.doesNotMatch(html,/com\.multispace\.appcloner|apps\/multi-space\//);
+  assert.match(html,/com\.multiapp\.morespace\.app/);
   assert.equal((html.match(/<article class="card">/g)||[]).length,apps.length);
   assert.doesNotMatch(html,/phantom\.beasonapps\.com\/(?:contact|guides|website-privacy)\//);
   assert.doesNotMatch(html,/adsbygoogle\.js|\/Users\/|\.agekey|github\.com/);
@@ -33,7 +35,7 @@ test('HEAD has no body and unsafe methods are refused',async()=>{
  }
  assert.equal((await request('/zh')).status,308);
 });
-test('all visible cards have product destinations and five replacements are real bilingual pages', async()=>{
+test('all visible cards have product destinations and four dedicated pages are real bilingual pages', async()=>{
  for (const [home,prefix,lang] of [['/','','en'],['/zh/','/zh','zh-Hans']]){
   const html = await (await request(home)).text();
   for (const a of apps) {
@@ -50,6 +52,6 @@ test('all visible cards have product destinations and five replacements are real
    assert.equal((page.match(/<article class="card">/g)||[]).length,3);
   }
  }
- assert.equal((await request('/apps/not-a-product/')).status,404);
+ for(const p of ['/apps/multi-space/','/zh/apps/multi-space/','/apps/not-a-product/']) assert.equal((await request(p)).status,404);
  assert.equal((await request('/apps/calculator')).status,308);
 });

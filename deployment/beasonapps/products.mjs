@@ -12,10 +12,6 @@ export const products={
  ['Save supported videos','保存支持的视频','Keep a local copy of supported clips you are allowed to download.','在具备下载权限时，将支持的视频保存到本地。'],
  ['Keep clips for later','留待稍后查看','Find saved clips again when you need them.','需要时再查看已经保存的片段。'],
  ['Respect content rights','尊重内容权利','Use only with content you own or have permission to save.','仅保存自有或已获授权的内容。']]},
- 'multi-space':{id:'com.multispace.appcloner',features:[
- ['Separate app instances','独立应用分身','Create separate instances of supported Android apps.','为兼容的 Android 应用创建独立分身。'],
- ['Organize with workspaces','工作区管理','Group instances by purpose and switch between workspaces.','按用途整理分身，并在工作区之间切换。'],
- ['Find the right instance','查找分身','Search by app name or label to find the instance you need.','按应用名或标签搜索，找到想打开的分身。']]},
  'soft-days':{id:'com.squishystudio.softdays.prototype',features:[
  ['Soft sounds','轻柔音效','Listen to soft sounds as you explore.','探索内容时聆听轻柔的声音。'],
  ['Gentle interactions','轻松互动','Explore simple tactile interactions at your own pace.','按自己的节奏体验轻松的触感互动。'],

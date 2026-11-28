@@ -16,7 +16,6 @@ export const apps=[
  ['ID Photo Studio','ID Photo Studio 证件照','ID','photo','#1b527a','com.codex.idphoto','idphoto.beasonapps.com/','idphoto.beasonapps.com/privacy/','Create and prepare ID photos.','制作证件照并准备打印。'],
  ['Status Keeper','Status Keeper','SK','photo','#285c4d','com.beasonsapp.status','status.beasonapps.com/','status.beasonapps.com/privacy/','Keep copies of status photos and videos.','保存状态中的照片和视频。'],
  ['VidGrab','VidGrab','VG','photo','#724335','com.beasonsapp.vidgrab',null,'vidgrab.beasonapps.com/privacy','A utility for saving supported videos.','保存支持的视频内容。'],
- ['Multi Space','Multi Space 多开','MS','space','#5237a8','com.multispace.appcloner',null,'multispace.beasonapps.com/privacy-policy.html','Organize separate app instances into workspaces.','把独立的应用分身整理到不同工作区。'],
  ['Multi Space: Dual Apps','Multi Space 双开（Phantom）','PH','space','#1b527a','com.multiapp.morespace.app','phantom.beasonapps.com/','phantom.beasonapps.com/privacy.html','The Phantom app for running separate Android app instances.','Phantom 安卓应用分身，适合分开使用多个账号。'],
  ['WA-Dual Space','WA-Dual Space','WA','space','#176052','com.beasonsapp.wadualspace','wadualspace.beasonapps.com/','wadualspace.beasonapps.com/privacy/','Use a separate space for another account.','在独立空间中使用另一个账号。'],
  ['MoonWave','MoonWave 睡眠音景','MW','lifestyle','#244b9f','com.beasonapps.moonwave','moonwave.beasonapps.com/','moonwave.beasonapps.com/privacy','Mix ambient sounds for rest and focus.','组合环境音，用于休息与专注。'],
