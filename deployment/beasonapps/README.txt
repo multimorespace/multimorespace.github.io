@@ -1,6 +1,7 @@
 beasonapps.com is served by the beasonapps-publisher Cloudflare Worker.
-GET /ads.txt returns the AdSense publisher declaration; all other public GET/HEAD requests redirect to phantom.beasonapps.com, retaining the path and query. Browsers retain fragment anchors across the redirect.
-The app origin remains on GitHub Pages, main branch, root directory. Existing app-ads.txt records are preserved.
-Deploy root Worker: wrangler deploy --config deployment/beasonapps/wrangler.jsonc
-Google AdSense publisher: ca-pub-9541172831129326
-Actual advertising requires AdSense site approval and ad/consent settings in the publisher account.
+The bilingual public app catalog is served directly at / (English) and /zh/ (Simplified Chinese). Maintain public cards in catalog.mjs. Use exact Play package IDs, and for products with a public site but no confirmed Play listing use the preview section without a download button. Do not add private inventory fields.
+GET /ads.txt retains the original AdSense seller declaration, byte-for-byte.
+Other public GET/HEAD routes continue to redirect to phantom.beasonapps.com with path and query, including support and legal pages. The old Phantom origin is still GitHub Pages, main branch and root directory.
+Test from this directory: node --test worker.test.mjs
+Deploy: wrangler deploy --config deployment/beasonapps/wrangler.jsonc
+The new catalog does not add a new advertising script or activate advertising. Existing advertising on the Phantom host is unaffected, and AdSense site approval/account settings are separate.

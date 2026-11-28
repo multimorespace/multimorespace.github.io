@@ -1,3 +1,5 @@
+import {render} from './hub.mjs';
+const HOME={en:render('en'),zh:render('zh')};
 const ADS_TXT = 'google.com, pub-9541172831129326, DIRECT, f08c47fec0942fa0\n';
 export default {
   async fetch(request) {
@@ -8,7 +10,16 @@ export default {
         headers: {'Content-Type':'text/plain; charset=utf-8','Cache-Control':'public, max-age=300','X-Content-Type-Options':'nosniff'}
       });
     }
-    // App content has a single canonical home on the app subdomain.
+    if (['/', '/zh/', '/zh'].includes(url.pathname) && ['GET','HEAD'].includes(request.method)) {
+      if (url.pathname === '/zh') {
+        url.pathname = '/zh/';
+        return Response.redirect(url.toString(), 308);
+      }
+      return new Response(request.method === 'HEAD' ? null : HOME[url.pathname === '/' ? 'en' : 'zh'], {
+        headers: {'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=120','X-Content-Type-Options':'nosniff'}
+      });
+    }
+    // Existing support, legal and app-specific paths stay on the Phantom host.
     // Browsers preserve an incoming fragment when Location has no fragment.
     if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', {status:405,headers:{Allow:'GET, HEAD'}});
     url.hostname = 'phantom.beasonapps.com';
