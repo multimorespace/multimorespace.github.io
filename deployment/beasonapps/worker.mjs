@@ -1,4 +1,4 @@
-import {render} from './hub.mjs';
+import {render,renderProduct} from './hub.mjs';
 const HOME={en:render('en'),zh:render('zh')};
 const ADS_TXT = 'google.com, pub-9541172831129326, DIRECT, f08c47fec0942fa0\n';
 export default {
@@ -17,6 +17,18 @@ export default {
       }
       return new Response(request.method === 'HEAD' ? null : HOME[url.pathname === '/' ? 'en' : 'zh'], {
         headers: {'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=120','X-Content-Type-Options':'nosniff'}
+      });
+    }
+    const product = url.pathname.match(/^\/(zh\/)?apps\/([a-z0-9-]+)\/?$/);
+    if (product && ['GET','HEAD'].includes(request.method)) {
+      const page=renderProduct(product[2],product[1]?'zh':'en');
+      if (!page) return new Response(request.method==='HEAD'?null:'Page not found',{status:404});
+      if (!url.pathname.endsWith('/')) {
+        url.pathname += '/';
+        return Response.redirect(url.toString(),308);
+      }
+      return new Response(request.method==='HEAD'?null:page,{
+        headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=120','X-Content-Type-Options':'nosniff'}
       });
     }
     // Existing support, legal and app-specific paths stay on the Phantom host.

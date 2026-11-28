@@ -1,3 +1,4 @@
+import {products} from './products.mjs';
 import {apps,groups} from './catalog.mjs';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const help='https://phantom.beasonapps.com/guides/';
@@ -16,7 +17,17 @@ export function render(lang){
  const cards=xs=>xs.map(a=>{
   const n=esc(zh?a.zh:a.en), d=esc(zh?a.descZh:a.desc);
   const link=(url,label,primary=false)=>'<a'+(primary?' class="primary"':'')+' href="'+esc(url)+'">'+esc(label)+'</a>';
-  return '<article class="card"><div class="card-head"><span class="mark" aria-hidden="true" style="--mark:'+a.color+'">'+esc(a.icon)+'</span><h3>'+n+'</h3></div><p>'+d+'</p><div class="links">'+(a.id?link('https://play.google.com/store/apps/details?id='+a.id,l.store,true):link(a.site,l.learn,true))+(a.id&&a.site?link(a.site,l.site):'')+(a.policy?link(a.policy,l.privacy):'')+'</div></article>';
+  return '<article class="card"><div class="card-head"><span class="mark" aria-hidden="true" style="--mark:'+a.color+'">'+esc(a.icon)+'</span><h3>'+n+'</h3></div><p>'+d+'</p><div class="links">'+(a.id?link('https://play.google.com/store/apps/details?id='+a.id,l.store,true):link(a.site,l.learn,true))+(a.id&&(a.product||a.site)?link(a.product?(zh?'/zh':'')+'/apps/'+a.product+'/':a.site,l.site):'')+(a.policy?link(a.policy,l.privacy):'')+'</div></article>';
  }).join('');
  return '<!DOCTYPE html><html lang="'+l.locale+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="'+esc(l.sub)+'"><meta name="theme-color" content="#172f62"><title>'+esc(l.title)+'</title><link rel="canonical" href="'+canonical+'"><link rel="alternate" hreflang="en" href="https://beasonapps.com/"><link rel="alternate" hreflang="zh-Hans" href="https://beasonapps.com/zh/"><style>'+css+'</style></head><body><header><div class="bar"><a class="brand" href="'+l.url+'"><span aria-hidden="true">B</span>Beason Apps</a><nav><a href="'+help+'">'+l.help+'</a><a href="'+contact+'">'+l.support+'</a><a href="'+l.alt+'" lang="'+(zh?'en':'zh-Hans')+'">'+l.toggle+'</a></nav></div></header><main><section class="hero"><div class="tag">'+l.tag+'</div><h1>'+l.h+'</h1><p>'+esc(l.sub)+'</p><a class="jump" href="#apps">'+l.jump+'</a></section><nav id="apps" class="chips" aria-label="'+l.explore+'">'+Object.keys(groups).map(i=>'<a href="#'+i+'">'+g(i)+'</a>').join('')+'<a href="#preview">'+l.web+'</a></nav>'+Object.keys(groups).map(i=>'<section class="section" id="'+i+'"><h2>'+g(i)+'</h2><div class="grid">'+cards(apps.filter(a=>a.id&&a.group===i))+'</div></section>').join('')+'<section class="section" id="preview"><h2>'+l.web+'</h2><p class="intro">'+esc(l.featured)+'</p><div class="grid">'+cards(apps.filter(a=>!a.id))+'</div></section></main><footer><div class="bottom"><small>Beason Apps</small><nav><a href="'+help+'">'+l.help+'</a><a href="'+contact+'">'+l.support+'</a><a href="'+policy+'">'+l.hubpolicy+'</a></nav></div></footer></body></html>';
+}
+
+export function renderProduct(slug,lang){
+ const entry=products[slug], a=apps.find(x=>x.product===slug);
+ if(!entry || !a) return null;
+ const zh=lang==='zh', l=copy[lang], n=esc(zh?a.zh:a.en), desc=esc(zh?a.descZh:a.desc);
+ const path='/apps/'+slug+'/', en=path, cn='/zh'+path, here=zh?cn:en, alt=zh?en:cn;
+ const base='https://beasonapps.com', store='https://play.google.com/store/apps/details?id='+a.id;
+ const home=zh?'/zh/':'/';
+ return '<!DOCTYPE html><html lang="'+l.locale+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="'+desc+'"><title>'+n+' | Beason Apps</title><link rel="canonical" href="'+base+here+'"><link rel="alternate" hreflang="en" href="'+base+en+'"><link rel="alternate" hreflang="zh-Hans" href="'+base+cn+'"><style>'+css+'</style></head><body><header><div class="bar"><a class="brand" href="'+home+'"><span aria-hidden="true">B</span>Beason Apps</a><nav><a href="'+home+'#apps">'+l.explore+'</a><a href="'+alt+'" lang="'+(zh?'en':'zh-Hans')+'">'+l.toggle+'</a></nav></div></header><main><section class="hero"><span class="mark" aria-hidden="true" style="--mark:'+a.color+'">'+esc(a.icon)+'</span><h1>'+n+'</h1><p>'+desc+'</p><a class="jump" href="'+store+'">'+l.store+'</a></section><section class="section"><h2>'+(zh?'主要功能':'What you can do')+'</h2><div class="grid">'+entry.features.map(f=>'<article class="card"><h3>'+esc(f[zh?1:0])+'</h3><p>'+esc(f[zh?3:2])+'</p></article>').join('')+'</div></section></main><footer><div class="bottom"><small>Beason Apps</small><nav><a href="'+home+'">'+l.explore+'</a><a href="'+esc(a.policy)+'">'+l.privacy+'</a></nav></div></footer></body></html>';
 }

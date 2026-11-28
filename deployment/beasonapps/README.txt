@@ -5,3 +5,4 @@ Other public GET/HEAD routes continue to redirect to phantom.beasonapps.com with
 Test from this directory: node --test worker.test.mjs
 Deploy: wrangler deploy --config deployment/beasonapps/wrangler.jsonc
 The new catalog does not add a new advertising script or activate advertising. Existing advertising on the Phantom host is unaffected, and AdSense site approval/account settings are separate.
+Dedicated product pages for former legal-only/placeholder entries live at /apps/<slug>/ and /zh/apps/<slug>/. Maintain their feature copy in products.mjs. Existing third-party and subdomain legal URLs are not changed.

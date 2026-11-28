@@ -1,3 +1,4 @@
+import {products} from './products.mjs';
 // Only public product information. The private project inventory is not published.
 export const groups={
   utility:['Everyday tools','日常工具'], photo:['Photo & documents','照片与文档'],
@@ -23,4 +24,4 @@ export const apps=[
  ['Soft Days ASMR','Soft Days ASMR','SD','lifestyle','#884669','com.squishystudio.softdays.prototype',null,'softdays.beasonapps.com/privacy-en.html','Relax with soft sounds and gentle interactions.','体验轻柔声音和舒缓互动。'],
  ['Glass Home','Glass Home 桌面','GH','utility','#305a87',null,'glasshome.beasonapps.com/','glasshome.beasonapps.com/privacy','An Android launcher with a frosted look, widgets and app search.','带有毛玻璃风格、小组件和应用搜索的 Android 桌面。'],
  ['WorkoutLog','训练札记','WL','lifestyle','#385b3c',null,'workout.beasonapps.com/','workout.beasonapps.com/privacy/','Plan sessions and keep a workout journal.','安排训练计划，记录每次训练。']
-].map(([en,zh,icon,group,color,id,site,policy,desc,descZh])=>({en,zh,icon,group,color,id,site:site?web+site:null,policy:policy?web+policy:null,desc,descZh}));
+].map(([en,zh,icon,group,color,id,site,policy,desc,descZh])=>({en,zh,icon,group,color,id,site:site?web+site:null,product:Object.keys(products).find(k=>products[k].id===id),policy:policy?web+policy:null,desc,descZh}));

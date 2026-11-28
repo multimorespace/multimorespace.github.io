@@ -33,3 +33,23 @@ test('HEAD has no body and unsafe methods are refused',async()=>{
  }
  assert.equal((await request('/zh')).status,308);
 });
+test('all visible cards have product destinations and five replacements are real bilingual pages', async()=>{
+ for (const [home,prefix,lang] of [['/','','en'],['/zh/','/zh','zh-Hans']]){
+  const html = await (await request(home)).text();
+  for (const a of apps) {
+   const path=a.product?prefix+'/apps/'+a.product+'/':a.site;
+   assert.ok(path);
+   assert.ok(html.includes('href="'+path+'"'));
+   if(!a.product) continue;
+   const response=await request(path);
+   assert.equal(response.status,200);
+   const page=await response.text();
+   assert.ok(page.includes('<html lang="'+lang+'">'));
+   assert.ok(page.includes('details?id='+a.id));
+   assert.ok(page.includes('href="'+a.policy+'"'));
+   assert.equal((page.match(/<article class="card">/g)||[]).length,3);
+  }
+ }
+ assert.equal((await request('/apps/not-a-product/')).status,404);
+ assert.equal((await request('/apps/calculator')).status,308);
+});
