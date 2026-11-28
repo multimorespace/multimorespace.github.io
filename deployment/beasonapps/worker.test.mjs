@@ -13,7 +13,7 @@ test('both catalog languages have every scoped app and exact Play destinations',
   assert.deepEqual(packageIds.sort(),apps.flatMap(a=>a.id?[a.id]:[]).sort());
   assert.equal(new Set(packageIds).size,packageIds.length);
   assert.equal((html.match(/<article class="card">/g)||[]).length,apps.length);
-  assert.match(html,/phantom\.beasonapps\.com\/contact\//);
+  assert.doesNotMatch(html,/phantom\.beasonapps\.com\/contact\//);
   assert.doesNotMatch(html,/adsbygoogle\.js|\/Users\/|\.agekey|github\.com/);
  }
 });
