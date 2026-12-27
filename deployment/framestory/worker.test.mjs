@@ -24,3 +24,7 @@ test('legal pages match explicit app theme and keep same-origin language links',
  const r=await req('/zh/terms/?theme=dark');
  const h=await r.text();assert.match(h,/<title>使用条款/);assert.match(h,/color-scheme:dark/);assert.match(h,/background:#17212b/);assert.match(h,/\/zh-hant\/terms\/\?theme=dark/);
 });
+test('the public catalog alias redirects to the existing canonical store, and legal pages have a website language switch',async()=>{
+ const r=await req('/framestory/catalog.json');assert.equal(r.status,308);assert.equal(r.headers.get('location'),'https://beasonapps.com/framestory/catalog.json');
+ const h=await(await req('/zh/terms/?theme=dark')).text();assert.match(h,/class="language-switch"/);assert.match(h,/href="\/terms\/\?theme=dark"/);
+});

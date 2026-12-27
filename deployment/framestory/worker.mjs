@@ -24,8 +24,11 @@ const legal = {
 const css = `*{box-sizing:border-box}html{color-scheme:light dark}body{margin:0;background:#f6f5f1;color:#24302b;font:16px/1.7 system-ui,-apple-system,sans-serif}main{max-width:820px;margin:auto;padding:40px 24px 72px}.brand{font-size:14px;letter-spacing:.08em;color:#436b5d;font-weight:700}h1{font:600 clamp(32px,6vw,52px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:22px 0 12px}h2{font-size:19px;margin:30px 0 8px}p{margin:0 0 16px}.lede{font-size:19px;line-height:1.5}.date{color:#64736b;font-size:13px;margin-bottom:24px}.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.links a{padding:12px 18px;border:1px solid #bccbc3;border-radius:12px;text-decoration:none;color:inherit;font-weight:600}.contact{overflow-wrap:anywhere}footer{border-top:1px solid #d4ddd5;margin-top:48px;padding-top:20px;color:#64736b;font-size:13px}@media(prefers-color-scheme:dark){body{background:#19221f;color:#e1e9e3}.brand,.date,footer{color:#a7c3b5}.links a{border-color:#4b6357}footer{border-color:#43554c}}`;
 function page(title,body,pathname,lang="en",prefix="") {
  const isHome=pathname===prefix+"/";
+ const leaf=pathname.replace(/^\/(zh-hant|zh)(?=\/)/,"");
+ const languageName=lang==="en"?"English":lang==="zh-Hans"?"简体中文":"繁體中文";
+ const languageSwitch=`<div class="language-row"><details class="language-switch"><summary>🌐 ${languageName}</summary><div><a href="${leaf}" lang="en">English</a><a href="/zh${leaf}" lang="zh-Hans">简体中文</a><a href="/zh-hant${leaf}" lang="zh-Hant">繁體中文</a></div></details></div>`;
  const labels=lang==="en"?["Home","Privacy Policy","Terms of Use","Effective"]:lang==="zh-Hans"?["首页","隐私政策","使用条款","生效日期"]:["首頁","隱私政策","使用條款","生效日期"];
-  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} · FrameStory</title><meta name="description" content="FrameStory by Beason Apps: ${title}"><link rel="canonical" href="https://${host}${pathname}"><link rel="icon" href="/images/icon.svg" type="image/svg+xml"><style>${css}${designCss}</style></head><body class="${isHome?"home":"legal"}">${nav(lang,prefix)}<main>${isHome?home(lang,prefix):`<div class="brand">FRAMESTORY · BEASON APPS</div><h1>${title}</h1><p class="date">${labels[3]} ${lang==="en"?date:"2026-12-27"}</p>${legalBody(body,lang,lang==="en"?date:"2026-12-27")}`}<nav class="links"><a href="${prefix}/">${labels[0]}</a><a href="${prefix}/privacy/">${labels[1]}</a><a href="${prefix}/terms/">${labels[2]}</a></nav><nav class="links"><a href="${pathname.replace(/^\/(zh-hant|zh)(?=\/)/,"")}">English</a><a href="/zh${pathname.replace(/^\/(zh-hant|zh)(?=\/)/,"")}">简体中文</a><a href="/zh-hant${pathname.replace(/^\/(zh-hant|zh)(?=\/)/,"")}">繁體中文</a></nav><footer>FrameStory · Beason Apps · ${email}</footer></main></body></html>`;
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} · FrameStory</title><meta name="description" content="FrameStory by Beason Apps: ${title}"><link rel="canonical" href="https://${host}${pathname}"><link rel="icon" href="/images/icon.svg" type="image/svg+xml"><style>${css}${designCss}</style></head><body class="${isHome?"home":"legal"}">${nav(lang,prefix)}<main>${languageSwitch}${isHome?home(lang,prefix):`<div class="brand">FRAMESTORY · BEASON APPS</div><h1>${title}</h1><p class="date">${labels[3]} ${lang==="en"?date:"2026-12-27"}</p>${legalBody(body,lang,lang==="en"?date:"2026-12-27")}`}<nav class="links"><a href="${prefix}/">${labels[0]}</a><a href="${prefix}/privacy/">${labels[1]}</a><a href="${prefix}/terms/">${labels[2]}</a></nav><footer>FrameStory · Beason Apps · ${email}</footer></main></body></html>`;
 }
 
 // App WebView explicitly selects its in-app theme; ordinary website visitors follow system.
@@ -61,8 +64,7 @@ export default {async fetch(request,env={}){
   }
   // Preserve the existing origin and expose the same public data on the dedicated subdomain.
   if(/^\/framestory\/(catalog\.json|covers\/[a-z0-9-]+\.jpg|thumbs\/[a-z0-9-]+\.png|packs\/[a-z0-9-]+-\d+\.zip)$/.test(u.pathname)){
-    const r=await fetch('https://beasonapps.com'+u.pathname,{method:request.method,redirect:'error'});
-    return new Response(request.method==='HEAD'?null:r.body,{status:r.status,headers:r.headers});
+    return Response.redirect('https://beasonapps.com'+u.pathname,308);
   }
   return new Response('Not found',{status:404,headers:{'Content-Type':'text/plain','X-Robots-Tag':'noindex'}});
 }};
