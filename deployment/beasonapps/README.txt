@@ -1,8 +1,27 @@
-beasonapps.com is served by the beasonapps-publisher Cloudflare Worker.
-The bilingual public app catalog is served directly at / (English) and /zh/ (Simplified Chinese). Maintain public cards in catalog.mjs. Use exact Play package IDs, and for products with a public site but no confirmed Play listing use the preview section without a download button. Do not add private inventory fields.
-GET /ads.txt retains the original AdSense seller declaration, byte-for-byte.
-Other public GET/HEAD routes continue to redirect to phantom.beasonapps.com with path and query, including support and legal pages. The old Phantom origin is still GitHub Pages, main branch and root directory.
-Test from this directory: node --test worker.test.mjs
-Deploy: wrangler deploy --config deployment/beasonapps/wrangler.jsonc
-The new catalog does not add a new advertising script or activate advertising. Existing advertising on the Phantom host is unaffected, and AdSense site approval/account settings are separate.
-Dedicated product pages for former legal-only/placeholder entries live at /apps/<slug>/ and /zh/apps/<slug>/. Maintain their feature copy in products.mjs. Existing third-party and subdomain legal URLs are not changed.
+Beason Apps studio website – Cloudflare Worker, bilingual English / Simplified Chinese.
+
+Production Worker: beasonapps-publisher. Custom domain: https://beasonapps.com/.
+No framework build; node --test worker.test.mjs; Node 22+ for current Wrangler.
+Local preview and private editorial review: use preview.mjs in the original remediation task workspace, not this public Worker checkout.
+Public Worker never serves _editorial, review routes, source files or private evidence.
+All published assets are confined to public/studio, and the Worker uses the ASSETS binding.
+
+In the original remediation task workspace, to approve one article, review the draft and its evidence, verify screenshot labels,
+sources, device/build caveats, and applicable product facts. Then explicitly stage:
+node scripts/stage-approved-article.mjs SLUG "Reviewer" YYYY-MM-DD --confirm-owner-reviewed
+Run the tests, preview the article and sitemap. No article is published merely by editing a draft.
+The 12 initial articles remain drafts and are not in the public deployment.
+
+Staging check: wrangler deploy --dry-run --config wrangler.jsonc --outdir /tmp/beason-worker-preview
+Deploy the apex ONLY following owner approval: wrangler deploy --config wrangler.jsonc
+Capture the previous Worker deployment/version ID first. Verify public pages, assets,
+canonical URLs, sitemap, robots, and exact ads.txt afterward. If verification fails,
+use Cloudflare versions/deployments rollback to the recorded previous deployment.
+Never change ad-account settings or submit an AdSense review automatically.
+
+The original seller declaration is unchanged. No automatic AdSense loader appears on the
+new apex pages, including the directory, guides, support, contact, privacy or terms.
+AdSense approval and future placement/consent remain separate owner checks.
+Legacy app privacy, terms, assets and app-ads.txt retain explicit redirects to the
+separate Phantom host. The separate Phantom GitHub Pages deployment is not published
+by the Worker command; its audit fixes are prepared in the staging snapshot only.

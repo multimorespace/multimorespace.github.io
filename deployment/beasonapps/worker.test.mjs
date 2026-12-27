@@ -2,56 +2,72 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from './worker.mjs';
 import {apps} from './catalog.mjs';
-const request=(path,method='GET')=>worker.fetch(new Request('https://beasonapps.com'+path,{method}));
-test('both catalog languages have every scoped app and exact Play destinations',async()=>{
- for(const [path,lang] of [['/','en'],['/zh/','zh-Hans']]){
-  const res=await request(path);
-  assert.equal(res.status,200);
-  const html=await res.text();
-  assert.match(html,new RegExp('<html lang="'+lang+'"'));
-  const packageIds=[...html.matchAll(/play\.google\.com\/store\/apps\/details\?id=([\w.]+)/g)].map(m=>m[1]);
-  assert.deepEqual(packageIds.sort(),apps.flatMap(a=>a.id?[a.id]:[]).sort());
-  assert.equal(new Set(packageIds).size,packageIds.length);
-  assert.doesNotMatch(html,/com\.multispace\.appcloner|apps\/multi-space\//);
-  assert.match(html,/com\.multiapp\.morespace\.app/);
-  assert.equal((html.match(/<article class="card">/g)||[]).length,apps.length);
-  assert.doesNotMatch(html,/phantom\.beasonapps\.com\/(?:contact|guides|website-privacy)\//);
-  assert.doesNotMatch(html,/adsbygoogle\.js|\/Users\/|\.agekey|github\.com/);
+import {profiles} from './content/profiles.mjs';
+const request=(p,method='GET',env={})=>worker.fetch(new Request('https://beasonapps.com'+p,{method}),env);
+const paths=['/','/apps/','/guides/','/updates/','/support/','/about/','/contact/','/privacy/','/terms/',...Object.keys(profiles).map(x=>'/apps/'+x+'/')];
+test('24 bilingual canonical pages render complete metadata, headings and nav',async()=>{
+ for(const prefix of ['','/zh'])for(const p of paths){
+  const route=prefix+p,r=await request(route);
+  assert.equal(r.status,200,route);
+  const h=await r.text();
+  assert.ok(h.includes('<html lang="'+(prefix?'zh-Hans':'en')+'"'));
+  assert.ok(h.includes('rel="canonical" href="https://beasonapps.com'+route+'"'));
+  assert.ok(h.includes('hreflang="en" href="https://beasonapps.com'+p+'"'));
+  assert.ok(h.includes('hreflang="zh-Hans" href="https://beasonapps.com/zh'+p+'"'));
+  assert.match(h,/<meta name="description" content="[^"]+"/);
+  assert.match(h,/<meta property="og:title" content="[^"]+"/);
+  assert.equal((h.match(/<h1[ >]/g)||[]).length,1,route);
+  for(const nav of ['/','/apps/','/guides/','/updates/','/support/','/about/','/contact/','/privacy/','/terms/'])assert.ok(h.includes('href="'+prefix+nav+'"'),route+' '+nav);
+  assert.doesNotMatch(h,/adsbygoogle\.js|ca-pub-|\/Users\//);
+  for(const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
+  assert.equal((await request(route,'HEAD')).status,200);
+  assert.equal(await (await request(route,'HEAD')).text(),'');
+  assert.equal((await request(route,'POST')).status,405);
  }
 });
-test('existing seller, support, legal, and app-host paths are unchanged',async()=>{
- const seller=await request('/ads.txt');
- assert.equal(await seller.text(),'google.com, pub-9541172831129326, DIRECT, f08c47fec0942fa0\n');
- for(const p of ['/app-ads.txt','/contact/?src=test','/guides/','/website-privacy/','/privacy.html','/terms-of-service.html','/ja/','/ko/','/nonexistent']){
-  const r=await request(p);
-  assert.equal(r.status,301);
-  assert.equal(r.headers.get('location'),'https://phantom.beasonapps.com'+p);
- }
-});
-test('HEAD has no body and unsafe methods are refused',async()=>{
- for(const p of ['/','/zh/','/ads.txt']){
-  const r=await request(p,'HEAD'); assert.equal(r.status,200); assert.equal(await r.text(),'');
-  assert.equal((await request(p,'POST')).status,405);
- }
- assert.equal((await request('/zh')).status,308);
-});
-test('all visible cards have product destinations and four dedicated pages are real bilingual pages', async()=>{
- for (const [home,prefix,lang] of [['/','','en'],['/zh/','/zh','zh-Hans']]){
-  const html = await (await request(home)).text();
-  for (const a of apps) {
-   const path=a.product?prefix+'/apps/'+a.product+'/':a.site;
-   assert.ok(path);
-   assert.ok(html.includes('href="'+path+'"'));
-   if(!a.product) continue;
-   const response=await request(path);
-   assert.equal(response.status,200);
-   const page=await response.text();
-   assert.ok(page.includes('<html lang="'+lang+'">'));
-   assert.ok(page.includes('details?id='+a.id));
-   assert.ok(page.includes('href="'+a.policy+'"'));
-   assert.equal((page.match(/<article class="card">/g)||[]).length,3);
+test('catalog retains every verified store, product and privacy destination in each language',async()=>{
+ for(const prefix of ['','/zh']){
+  const h=await(await request(prefix+'/apps/')).text();
+  const ids=[...h.matchAll(/play\.google\.com\/store\/apps\/details\?id=([\w.]+)/g)].map(x=>x[1]);
+  assert.deepEqual(ids.sort(),apps.map(x=>x.id).sort());assert.equal(new Set(ids).size,18);
+  for(const a of apps){
+   assert.ok(h.includes('href="'+(a.product?prefix+'/apps/'+a.product+'/':a.site)+'"'),a.id);
+   if(a.policy)assert.ok(h.includes('href="'+a.policy+'"'),a.id);
+  }
+  assert.notEqual(apps.find(a=>a.id==='com.multispace.appcloner').id,apps.find(a=>a.id==='com.multiapp.morespace.app').id);
+  for(const slug of Object.keys(profiles)){
+   const h=await(await request(prefix+'/apps/'+slug+'/')).text();
+   assert.match(h,/SoftwareApplication/);assert.match(h,/<details>/);assert.match(h,/<ol class="steps">/);
+   assert.match(h,/<figure>/);assert.doesNotMatch(h,/noindex/);
+   assert.ok(h.includes('href="https://play.google.com/store/apps/details?id='+apps.find(a=>a.product===slug).id+'"'));
+  }
+  for(const slug of ['calculator','auto-clicker','vidgrab','soft-days']){
+   const r=await request(prefix+'/apps/'+slug+'/');assert.equal(r.status,200);assert.match(await r.text(),/noindex,follow/);
   }
  }
- for(const p of ['/apps/multi-space/','/zh/apps/multi-space/','/apps/not-a-product/']) assert.equal((await request(p)).status,404);
- assert.equal((await request('/apps/calculator')).status,308);
+});
+test('seller declaration, explicit legacy links, proper local status and privacy aliases',async()=>{
+ assert.equal(await(await request('/ads.txt')).text(),'google.com, pub-9541172831129326, DIRECT, f08c47fec0942fa0\n');
+ for(const p of ['/app-ads.txt','/website-privacy/','/privacy.html','/privacy','/terms-of-service.html','/ja/','/ko/','/assets/inkpdf.jpg','/contact/index.html','/guides/index.html']) {
+  const r=await request(p+'?src=test');assert.equal(r.status,301);assert.equal(r.headers.get('location'),'https://phantom.beasonapps.com'+p+'?src=test');
+ }
+ for(const [a,b] of [['/site-privacy/','/privacy/'],['/zh/site-privacy','/zh/privacy/'],['/zh','/zh/'],['/apps','/apps/'],['/apps/inkpdf','/apps/inkpdf/']]) {
+  const r=await request(a+'?src=test');assert.equal(r.status,308);assert.equal(r.headers.get('location'),'https://beasonapps.com'+b+'?src=test');
+ }
+ for(const p of ['/not-a-route/','/apps/not-a-product/','/guides/annotate-pdf/','/_editorial/annotate-pdf.json','/_review/','/content/profiles.mjs','/wrangler.jsonc']){
+  const r=await request(p);assert.equal(r.status,404,p);assert.match(await r.text(),/noindex,follow/);
+ }
+});
+test('sitemap only includes ready pages; robots is local, drafts are excluded',async()=>{
+ const s=await(await request('/sitemap.xml')).text();
+ assert.equal((s.match(/<loc>/g)||[]).length,paths.length*2);
+ for(const prefix of ['','/zh'])for(const p of paths)assert.ok(s.includes('<loc>https://beasonapps.com'+prefix+p+'</loc>'));
+ assert.doesNotMatch(s,/_editorial|\/guides\/annotate-pdf\/|phantom\.beasonapps\.com|\/apps\/calculator\//);
+ const robots=await(await request('/robots.txt')).text();assert.match(robots,/Sitemap: https:\/\/beasonapps\.com\/sitemap\.xml/);
+});
+test('only studio assets are forwarded to static binding; privacy no ads',async()=>{
+ const env={ASSETS:{fetch:r=>new Response(r.method==='HEAD'?null:'asset:'+new URL(r.url).pathname)}};
+ assert.equal(await(await request('/studio/site.css','GET',env)).text(),'asset:/studio/site.css');
+ assert.equal((await request('/_editorial/images/ink-annotate.webp','GET',env)).status,404);
+ const privacy=await(await request('/privacy/')).text();assert.match(privacy,/Cloudflare/);assert.match(privacy,/AdSense/);assert.doesNotMatch(privacy,/adsbygoogle\.js/);
 });

@@ -1,41 +1,42 @@
-import {render,renderProduct} from './hub.mjs';
-const HOME={en:render('en'),zh:render('zh')};
-const ADS_TXT = 'google.com, pub-9541172831129326, DIRECT, f08c47fec0942fa0\n';
+import {render,renderApps,renderProduct,renderPrivacy,renderGuides,renderUpdates,renderSupport,renderAbout,renderContact,renderTerms,renderArticle,render404,BASE} from './hub.mjs';
+import {profiles} from './content/profiles.mjs';
+import {approvedArticles as publishedArticles} from './content/published-articles.mjs';
+const ADS_TXT='google.com, pub-9541172831129326, DIRECT, f08c47fec0942fa0\n';
+const pages={'/':render,'/apps/':renderApps,'/guides/':renderGuides,'/updates/':renderUpdates,'/support/':renderSupport,'/about/':renderAbout,'/contact/':renderContact,'/privacy/':renderPrivacy,'/terms/':renderTerms};
+const escXML=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const canonicalPages=[...Object.keys(pages),...Object.keys(profiles).map(s=>'/apps/'+s+'/')];
+const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+canonicalPages.flatMap(p=>['','/zh'].map(pre=>'<url><loc>'+escXML(BASE+pre+p)+'</loc><xhtml:link rel="alternate" hreflang="en" href="'+BASE+p+'"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="'+BASE+'/zh'+p+'"/></url>')).join('')+publishedArticles.filter(a=>a.status==='published'&&a.published&&a.reviewer).map(a=>'<url><loc>'+BASE+'/guides/'+escXML(a.slug)+'/</loc><lastmod>'+escXML(a.updated)+'</lastmod></url>').join('')+'</urlset>\n';
+const robots='User-agent: *\nAllow: /\nDisallow: /_editorial/\nSitemap: '+BASE+'/sitemap.xml\n';
+// Preserve exact legacy app-specific resources without redirecting arbitrary missing routes.
+const legacyExact=new Set(['/app-ads.txt','/privacy','/privacy.html','/terms-of-service.html','/website-privacy/','/website-privacy','/ja','/ja/','/ko','/ko/','/styles.css','/support.css','/support.js','/index.html','/contact/index.html','/guides/index.html','/website-privacy/index.html','/ja/index.html','/ko/index.html']);
+const response=(req,body,contentType,status=200,cache='public, max-age=120')=>new Response(req.method==='HEAD'?null:body,{status,headers:{'Content-Type':contentType,'X-Content-Type-Options':'nosniff','Cache-Control':cache}});
+function redirect(url,target,code=308){url.pathname=target;return Response.redirect(url.toString(),code)}
 export default {
-  async fetch(request) {
-    const url = new URL(request.url);
-    if (url.pathname === '/ads.txt') {
-      if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', {status:405,headers:{Allow:'GET, HEAD'}});
-      return new Response(request.method === 'HEAD' ? null : ADS_TXT, {
-        headers: {'Content-Type':'text/plain; charset=utf-8','Cache-Control':'public, max-age=300','X-Content-Type-Options':'nosniff'}
-      });
-    }
-    if (['/', '/zh/', '/zh'].includes(url.pathname) && ['GET','HEAD'].includes(request.method)) {
-      if (url.pathname === '/zh') {
-        url.pathname = '/zh/';
-        return Response.redirect(url.toString(), 308);
-      }
-      return new Response(request.method === 'HEAD' ? null : HOME[url.pathname === '/' ? 'en' : 'zh'], {
-        headers: {'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=120','X-Content-Type-Options':'nosniff'}
-      });
-    }
-    const product = url.pathname.match(/^\/(zh\/)?apps\/([a-z0-9-]+)\/?$/);
-    if (product && ['GET','HEAD'].includes(request.method)) {
-      const page=renderProduct(product[2],product[1]?'zh':'en');
-      if (!page) return new Response(request.method==='HEAD'?null:'Page not found',{status:404});
-      if (!url.pathname.endsWith('/')) {
-        url.pathname += '/';
-        return Response.redirect(url.toString(),308);
-      }
-      return new Response(request.method==='HEAD'?null:page,{
-        headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=120','X-Content-Type-Options':'nosniff'}
-      });
-    }
-    // Existing support, legal and app-specific paths stay on the Phantom host.
-    // Browsers preserve an incoming fragment when Location has no fragment.
-    if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', {status:405,headers:{Allow:'GET, HEAD'}});
-    url.hostname = 'phantom.beasonapps.com';
-    url.protocol = 'https:';
-    return new Response(null, {status:301, headers:{Location:url.toString(), 'Cache-Control':'public, max-age=300'}});
+ async fetch(req,env={}){
+  const url=new URL(req.url),p=url.pathname;
+  if(!['GET','HEAD'].includes(req.method))return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});
+  if(p==='/ads.txt')return response(req,ADS_TXT,'text/plain; charset=utf-8',200,'public, max-age=300');
+  if(p==='/robots.txt')return response(req,robots,'text/plain; charset=utf-8',200,'public, max-age=300');
+  if(p==='/sitemap.xml')return response(req,sitemap,'application/xml; charset=utf-8',200,'public, max-age=300');
+  if(p.startsWith('/studio/')){
+    if(env.ASSETS)return env.ASSETS.fetch(req);
+    return response(req,'Asset not found','text/plain; charset=utf-8',404,'no-store');
   }
+  if(legacyExact.has(p)||p.startsWith('/assets/')){
+   url.hostname='phantom.beasonapps.com';url.protocol='https:';
+   return new Response(null,{status:301,headers:{Location:url.toString(),'Cache-Control':'public, max-age=300'}});
+  }
+  if(p==='/zh')return redirect(url,'/zh/');
+  const lang=p.startsWith('/zh/')?'zh':'en', prefix=lang==='zh'?'/zh':'', raw=prefix?p.slice(3):p;
+  if(raw==='/site-privacy'||raw==='/site-privacy/')return redirect(url,prefix+'/privacy/');
+  if(!raw.endsWith('/')){
+   if(pages[raw+'/']||/^\/apps\/[a-z0-9-]+$/.test(raw)||/^\/guides\/[a-z0-9-]+$/.test(raw))return redirect(url,p+'/');
+  }
+  if(pages[raw])return response(req,pages[raw](lang),'text/html; charset=utf-8');
+  const product=raw.match(/^\/apps\/([a-z0-9-]+)\/$/);
+  if(product){const page=renderProduct(product[1],lang);if(page)return response(req,page,'text/html; charset=utf-8');}
+  const article=raw.match(/^\/guides\/([a-z0-9-]+)\/$/);
+  if(article&&lang==='en'){const page=renderArticle(article[1]);if(page)return response(req,page,'text/html; charset=utf-8');}
+  return response(req,render404(lang),'text/html; charset=utf-8',404,'no-store');
+ }
 };
