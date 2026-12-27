@@ -20,3 +20,7 @@ test('localized legal pages and ads.txt are valid', async()=>{
  }
  assert.equal(await(await req('/ads.txt')).text(),'google.com, pub-9541172831129326, DIRECT, f08c47fec0942fa0\n');
 });
+test('legal pages match explicit app theme and keep same-origin language links',async()=>{
+ const r=await req('/zh/terms/?theme=dark');
+ const h=await r.text();assert.match(h,/<title>使用条款/);assert.match(h,/color-scheme:dark/);assert.match(h,/background:#17212b/);assert.match(h,/\/zh-hant\/terms\/\?theme=dark/);
+});

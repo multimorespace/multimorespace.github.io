@@ -1,3 +1,4 @@
+import {nav,home,legalBody,designCss} from "./presentation.mjs";
 import localized from "./localized.mjs";
 const host = 'framestory.beasonapps.com';
 const email = 'beason.shu@gmail.com';
@@ -22,13 +23,27 @@ const legal = {
 };
 const css = `*{box-sizing:border-box}html{color-scheme:light dark}body{margin:0;background:#f6f5f1;color:#24302b;font:16px/1.7 system-ui,-apple-system,sans-serif}main{max-width:820px;margin:auto;padding:40px 24px 72px}.brand{font-size:14px;letter-spacing:.08em;color:#436b5d;font-weight:700}h1{font:600 clamp(32px,6vw,52px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:22px 0 12px}h2{font-size:19px;margin:30px 0 8px}p{margin:0 0 16px}.lede{font-size:19px;line-height:1.5}.date{color:#64736b;font-size:13px;margin-bottom:24px}.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.links a{padding:12px 18px;border:1px solid #bccbc3;border-radius:12px;text-decoration:none;color:inherit;font-weight:600}.contact{overflow-wrap:anywhere}footer{border-top:1px solid #d4ddd5;margin-top:48px;padding-top:20px;color:#64736b;font-size:13px}@media(prefers-color-scheme:dark){body{background:#19221f;color:#e1e9e3}.brand,.date,footer{color:#a7c3b5}.links a{border-color:#4b6357}footer{border-color:#43554c}}`;
 function page(title,body,pathname,lang="en",prefix="") {
+ const isHome=pathname===prefix+"/";
  const labels=lang==="en"?["Home","Privacy Policy","Terms of Use","Effective"]:lang==="zh-Hans"?["首页","隐私政策","使用条款","生效日期"]:["首頁","隱私政策","使用條款","生效日期"];
-  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} · FrameStory</title><meta name="description" content="FrameStory by Beason Apps: ${title}"><link rel="canonical" href="https://${host}${pathname}"><style>${css}</style></head><body><main><div class="brand">FRAMESTORY · BEASON APPS</div><h1>${title}</h1>${pathname==='/'?'':`<p class="date">${labels[3]} ${lang==="en"?date:"2026-12-27"}</p>`}${body}<nav class="links"><a href="${prefix}/">${labels[0]}</a><a href="${prefix}/privacy/">${labels[1]}</a><a href="${prefix}/terms/">${labels[2]}</a></nav><nav class="links"><a href="${pathname.replace(/^\/(zh-hant|zh)(?=\/)/,"")}">English</a><a href="/zh${pathname.replace(/^\/(zh-hant|zh)(?=\/)/,"")}">简体中文</a><a href="/zh-hant${pathname.replace(/^\/(zh-hant|zh)(?=\/)/,"")}">繁體中文</a></nav><footer>FrameStory · Beason Apps · ${email}</footer></main></body></html>`;
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} · FrameStory</title><meta name="description" content="FrameStory by Beason Apps: ${title}"><link rel="canonical" href="https://${host}${pathname}"><link rel="icon" href="/images/icon.svg" type="image/svg+xml"><style>${css}${designCss}</style></head><body class="${isHome?"home":"legal"}">${nav(lang,prefix)}<main>${isHome?home(lang,prefix):`<div class="brand">FRAMESTORY · BEASON APPS</div><h1>${title}</h1><p class="date">${labels[3]} ${lang==="en"?date:"2026-12-27"}</p>${legalBody(body,lang,lang==="en"?date:"2026-12-27")}`}<nav class="links"><a href="${prefix}/">${labels[0]}</a><a href="${prefix}/privacy/">${labels[1]}</a><a href="${prefix}/terms/">${labels[2]}</a></nav><nav class="links"><a href="${pathname.replace(/^\/(zh-hant|zh)(?=\/)/,"")}">English</a><a href="/zh${pathname.replace(/^\/(zh-hant|zh)(?=\/)/,"")}">简体中文</a><a href="/zh-hant${pathname.replace(/^\/(zh-hant|zh)(?=\/)/,"")}">繁體中文</a></nav><footer>FrameStory · Beason Apps · ${email}</footer></main></body></html>`;
 }
-const headers={'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=300','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
-export default {async fetch(request){
+
+// App WebView explicitly selects its in-app theme; ordinary website visitors follow system.
+function themed(html,theme){
+ if(!['dark','light'].includes(theme))return html;
+ const palette=theme==='dark'?'html{color-scheme:dark}body{background:#17212b;color:#eef3f8}.brand,.date,footer{color:#a0b2c1}.links a{border-color:#4d6274}footer{border-color:#304252}':'html{color-scheme:light}body{background:#fff;color:#18222b}.brand,.date,footer{color:#657786}.links a{border-color:#9eb0be}footer{border-color:#e2e7ec}';
+ return html.replace('<body class="','<body class="in-app ').replace('</style>',palette+(theme==='dark'?'body{--card:#202e3b;--rule:#304252;--accent:#67b4ef}.legal-meta small{color:#a0b2c1}':'body{--card:#fff;--rule:#e2e7ec;--accent:#247eae}.legal-meta small{color:#657786}')+'</style>').replace(/href="(\/[^"?#]*)"/g,'href="$1?theme='+theme+'"');
+}
+const headers={'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=300','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
+export default {async fetch(request,env={}){
   const u=new URL(request.url);
   if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
+  if(u.pathname==='/images/icon.svg'||/^\/images\/(discover|editor|artwork|photo-crop|text|preview)\.webp$/.test(u.pathname)){return env.ASSETS?env.ASSETS.fetch(request):new Response(null,{status:404});}
+  if(u.pathname==='/robots.txt')return new Response(request.method==='HEAD'?null:'User-agent: *\nAllow: /\nSitemap: https://'+host+'/sitemap.xml\n',{headers:{'Content-Type':'text/plain; charset=utf-8'}});
+  if(u.pathname==='/sitemap.xml'){
+    const paths=['','/zh','/zh-hant'].flatMap(p=>['/','/privacy/','/terms/'].map(v=>p+v));
+    return new Response(request.method==='HEAD'?null:'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(p=>'<url><loc>https://'+host+p+'</loc></url>').join('')+'</urlset>',{headers:{'Content-Type':'application/xml; charset=utf-8'}});
+  }
   if(u.pathname==='/ads.txt')return new Response(request.method==='HEAD'?null:'google.com, pub-9541172831129326, DIRECT, f08c47fec0942fa0\n',{headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'public, max-age=300'}});
   const m=/^\/(zh-hant|zh)(\/.*)?$/.exec(u.pathname);
   if(m){
@@ -36,13 +51,13 @@ export default {async fetch(request){
     const key=({'/':'home','/privacy/':'privacy','/terms/':'terms'})[path];
     if(key){
       const [title,body]=localized[m[1]][key];
-      return new Response(request.method==='HEAD'?null:page(title,body,u.pathname,m[1]==='zh'?'zh-Hans':'zh-Hant','/'+m[1]),{headers});
+      return new Response(request.method==='HEAD'?null:themed(page(title,body,u.pathname,m[1]==='zh'?'zh-Hans':'zh-Hant','/'+m[1]),u.searchParams.get("theme")),{headers});
     }
   }
   if(u.pathname==='/privacy'||u.pathname==='/terms')return Response.redirect('https://'+host+u.pathname+'/',308);
   if(u.pathname==='/'||Object.hasOwn(legal,u.pathname)){
     const [title,body]=u.pathname==='/'?['Make something worth remembering.',`<p class="lede">FrameStory is a creative canvas for photo collages, story layouts and personal designs.</p><p>Explore templates, edit layers, add typography and watercolor artwork, work with photos and short clips, then export your finished design. Your work stays on your device. Online artwork packs are available in the app.</p><p>FrameStory is currently in development preview. This website provides product information, privacy and terms; no app download or payment is offered here.</p>`]:legal[u.pathname];
-    return new Response(request.method==='HEAD'?null:page(title,body,u.pathname),{headers});
+    return new Response(request.method==='HEAD'?null:themed(page(title,body,u.pathname),u.searchParams.get("theme")),{headers});
   }
   // Preserve the existing origin and expose the same public data on the dedicated subdomain.
   if(/^\/framestory\/(catalog\.json|covers\/[a-z0-9-]+\.jpg|thumbs\/[a-z0-9-]+\.png|packs\/[a-z0-9-]+-\d+\.zip)$/.test(u.pathname)){
