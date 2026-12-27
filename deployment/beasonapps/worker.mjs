@@ -18,6 +18,25 @@ export default {
   if(p==='/ads.txt')return response(req,ADS_TXT,'text/plain; charset=utf-8',200,'public, max-age=300');
   if(p==='/robots.txt')return response(req,robots,'text/plain; charset=utf-8',200,'public, max-age=300');
   if(p==='/sitemap.xml')return response(req,sitemap,'application/xml; charset=utf-8',200,'public, max-age=300');
+  // FrameStory's public, data-only artwork catalog. Only declared asset formats
+  // are served; no screenshots, project content, source files or review drafts.
+  if (p.startsWith('/framestory/')) {
+    const isCatalog = p === '/framestory/catalog.json';
+    const isCover = /^\/framestory\/covers\/[a-z0-9-]+\.jpg$/.test(p);
+    const isThumb = /^\/framestory\/thumbs\/[a-z0-9-]+\.png$/.test(p);
+    const isPack = /^\/framestory\/packs\/[a-z0-9-]+-[0-9]+\.zip$/.test(p);
+    if (!(isCatalog || isCover || isThumb || isPack) || !env.ASSETS)
+      return response(req,'Asset not found','text/plain; charset=utf-8',404,'no-store');
+    const asset=await env.ASSETS.fetch(req);
+    if(asset.status!==200 && asset.status!==206 && asset.status!==304)
+      return response(req,'Asset not found','text/plain; charset=utf-8',404,'no-store');
+    const headers=new Headers(asset.headers);
+    headers.set('Content-Type',isCatalog?'application/json; charset=utf-8':isCover?'image/jpeg':isThumb?'image/png':'application/zip');
+    headers.set('Cache-Control',isCatalog?'public, max-age=60, must-revalidate':isPack?'public, max-age=31536000, immutable':'public, max-age=300, must-revalidate');
+    headers.set('X-Content-Type-Options','nosniff');
+    headers.set('X-Robots-Tag','noindex, nofollow');
+    return new Response(req.method==='HEAD'||asset.status===304?null:asset.body,{status:asset.status,headers});
+  }
   if(p.startsWith('/studio/')){
     if(env.ASSETS)return env.ASSETS.fetch(req);
     return response(req,'Asset not found','text/plain; charset=utf-8',404,'no-store');

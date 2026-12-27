@@ -71,3 +71,43 @@ test('only studio assets are forwarded to static binding; privacy no ads',async(
  assert.equal((await request('/_editorial/images/ink-annotate.webp','GET',env)).status,404);
  const privacy=await(await request('/privacy/')).text();assert.match(privacy,/Cloudflare/);assert.match(privacy,/AdSense/);assert.doesNotMatch(privacy,/adsbygoogle\.js/);
 });
+
+test('FrameStory static catalog routes preserve HTTPS asset types and exclude arbitrary files',async()=>{
+ const env={ASSETS:{fetch:r=>new Response(r.method==='HEAD'?null:'asset:'+new URL(r.url).pathname)}};
+ for(const [path,mime] of [
+  ['/framestory/catalog.json','application/json; charset=utf-8'],
+  ['/framestory/covers/travel-postcards.jpg','image/jpeg'],
+  ['/framestory/thumbs/travel-postcards-01.png','image/png'],
+  ['/framestory/packs/travel-postcards-1.zip','application/zip']
+ ]){
+  let r=await request(path,'GET',env);assert.equal(r.status,200);assert.equal(r.headers.get('content-type'),mime);assert.equal(r.headers.get('x-robots-tag'),'noindex, nofollow');assert.equal(await r.text(),'asset:'+path);
+  r=await request(path,'HEAD',env);assert.equal(r.status,200);assert.equal(await r.text(),'');
+  assert.equal((await request(path,'POST',env)).status,405);
+ }
+ assert.match((await request('/framestory/catalog.json','GET',env)).headers.get('cache-control'),/max-age=60/);
+ assert.match((await request('/framestory/packs/travel-postcards-1.zip','GET',env)).headers.get('cache-control'),/immutable/);
+ for(const path of ['/framestory/','/framestory/reference.zip','/framestory/private.json','/framestory/covers/leaked.png','/framestory/packs/unversioned.zip','/framestory/packs/../../wrangler.jsonc'])
+  assert.equal((await request(path,'GET',env)).status,404);
+ assert.equal((await request('/framestory/catalog.json')).status,404);
+});
+
+test('FrameStory complete published catalog is content-addressed and contains no reference files',async()=>{
+ const {readFile,readdir}=await import('node:fs/promises');
+ const {createHash}=await import('node:crypto');
+ const root=new URL('./public/framestory/',import.meta.url);
+ const catalog=JSON.parse(await readFile(new URL('catalog.json',root),'utf8'));
+ const expected=new Set(['catalog.json']);
+ const hash=b=>createHash('sha256').update(b).digest('hex');
+ assert.equal(catalog.schema,1);
+ assert.equal(catalog.packs.length,12);
+ assert.equal(catalog.packs.reduce((n,p)=>n+p.items.length,0),107);
+ assert.equal(new Set(catalog.packs.map(p=>p.id)).size,catalog.packs.length);
+ for(const p of catalog.packs){
+  const cover=await readFile(new URL(p.cover,root));assert.equal(hash(cover),p.coverSha256);expected.add(p.cover);
+  const archive=await readFile(new URL(p.archive,root));assert.equal(hash(archive),p.sha256);assert.equal(archive.length,p.bytes);expected.add(p.archive);
+  for(const a of p.items){const b=await readFile(new URL(a.thumb,root));assert.equal(hash(b),a.thumbSha256);expected.add(a.thumb)}
+ }
+ for(const folder of ['covers','packs','thumbs'])for(const file of await readdir(new URL(folder+'/',root)))assert.ok(expected.has(folder+'/'+file),folder+'/'+file);
+ assert.ok(catalog.packs.some(p=>p.id==='travel-postcards'));
+ assert.doesNotMatch(await(await request('/sitemap.xml')).text(),/framestory/);
+});

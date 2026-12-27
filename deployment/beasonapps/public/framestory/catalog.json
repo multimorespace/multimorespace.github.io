@@ -1,0 +1,1148 @@
+{
+  "schema": 1,
+  "packs": [
+    {
+      "id": "studio-labels",
+      "title": "Studio labels",
+      "category": "Typography",
+      "kind": "sticker",
+      "version": 1,
+      "added": 1,
+      "cover": "covers/studio-labels.jpg",
+      "coverSha256": "2dd87de32ace6e07da32a19a2dd196548aeaa5c9af66dd699ee79869ddef210c",
+      "archive": "packs/studio-labels-1.zip",
+      "sha256": "a40a5dd955076bee501d81bc0d95b7cec5e54e1f4368c07d606c480f281b1a66",
+      "bytes": 478095,
+      "items": [
+        {
+          "id": "studio-labels-01",
+          "label": "hello",
+          "file": "studio-labels-01.png",
+          "sha256": "156d4054d22b6853106a4f419b387d7f7e1d5b8d3e7d1b5dbc4ea40b14325182",
+          "thumb": "thumbs/studio-labels-01.png",
+          "thumbSha256": "47bb85eaf51bdadc91a05ed5329cd37bac4febdb244abc2b320499cf7bd7bd1f",
+          "shape": "rect"
+        },
+        {
+          "id": "studio-labels-02",
+          "label": "memo",
+          "file": "studio-labels-02.png",
+          "sha256": "68434440f85953bc9eea7405c2f4289e7d77e55e97dab492cd45b3fe2a51eeed",
+          "thumb": "thumbs/studio-labels-02.png",
+          "thumbSha256": "f2a5da0eea915f99a169e028af13f761d58213677358d64c0466b73946265305",
+          "shape": "rect"
+        },
+        {
+          "id": "studio-labels-03",
+          "label": "today",
+          "file": "studio-labels-03.png",
+          "sha256": "a39b4e4691b90d4a53b14a7d277a5c791c8dd490c5a46bb10c419da7fd3a5196",
+          "thumb": "thumbs/studio-labels-03.png",
+          "thumbSha256": "3846a9a2597e2b9136be140cce7520dbf43a946babec583b8638d754f5e63f3b",
+          "shape": "rect"
+        },
+        {
+          "id": "studio-labels-04",
+          "label": "love",
+          "file": "studio-labels-04.png",
+          "sha256": "3b580c5f69a79c9d533a9e865cdf5ccfef7b68d33180210761136589ee74ddce",
+          "thumb": "thumbs/studio-labels-04.png",
+          "thumbSha256": "821184c6f28e312c4daee385c2b10e3a53471cd400dde3589a26b7aa864ad9a4",
+          "shape": "rect"
+        },
+        {
+          "id": "studio-labels-05",
+          "label": "weekend",
+          "file": "studio-labels-05.png",
+          "sha256": "9bbe970382d7d74f1fc637050993ff9fdbd461979e2518a89cb8e3031b2a4c68",
+          "thumb": "thumbs/studio-labels-05.png",
+          "thumbSha256": "534b1113b4c600e488888d6f420f15dc10f37814ca50baf5664d714b79b1b9aa",
+          "shape": "rect"
+        },
+        {
+          "id": "studio-labels-06",
+          "label": "story",
+          "file": "studio-labels-06.png",
+          "sha256": "5499d409c624d631c41d36605deef9c3e035370e61686b5b5fa068d03982f02f",
+          "thumb": "thumbs/studio-labels-06.png",
+          "thumbSha256": "9f34f8a5ba4ae1fe44cce4e861cc712d47bd1833bde14ecd06755bedca8d6a5a",
+          "shape": "rect"
+        },
+        {
+          "id": "studio-labels-07",
+          "label": "dream",
+          "file": "studio-labels-07.png",
+          "sha256": "70dadb0107fec807026ae463041cc329db75bc24261a2081531cdcac37031d59",
+          "thumb": "thumbs/studio-labels-07.png",
+          "thumbSha256": "178d44352c5bd7cf7ed7fd6a97d0ac35e690800a88baa4ef7633fbb2fabc8c5a",
+          "shape": "rect"
+        },
+        {
+          "id": "studio-labels-08",
+          "label": "replay",
+          "file": "studio-labels-08.png",
+          "sha256": "3232cd669239d5859cf17dbd17692da6cfac0904954604c5839c4f0993c80eb2",
+          "thumb": "thumbs/studio-labels-08.png",
+          "thumbSha256": "05c000374336b209506840d20802e7ffe79b8cc168c1ac9c67d4ab0ab306286f",
+          "shape": "rect"
+        },
+        {
+          "id": "studio-labels-09",
+          "label": "good day",
+          "file": "studio-labels-09.png",
+          "sha256": "68fcd73d924c758116a5cc57a7f2969fa57df4e7f13c49faf0d6067ee6376381",
+          "thumb": "thumbs/studio-labels-09.png",
+          "thumbSha256": "a152524139cd83f8ab18996b92d0bfb93c401a5cdef561946a6ce4ce392d0881",
+          "shape": "rect"
+        },
+        {
+          "id": "studio-labels-10",
+          "label": "thank you",
+          "file": "studio-labels-10.png",
+          "sha256": "f5adc97c67309e1137b4e95e3f7beda0c1c6f67dc7114f22468e6985ed99bef5",
+          "thumb": "thumbs/studio-labels-10.png",
+          "thumbSha256": "841ce76aab829db9b8886ac94355a0282343433e0b1b35232225bd346c97e074",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "id": "paper-studio",
+      "title": "Paper collage",
+      "category": "Paper",
+      "kind": "sticker",
+      "version": 1,
+      "added": 2,
+      "cover": "covers/paper-studio.jpg",
+      "coverSha256": "360b0783c2b92692e545f420e3e621f142104c250824cb3d90f70baa4c9916ea",
+      "archive": "packs/paper-studio-1.zip",
+      "sha256": "59dec74b94a1dff60de7c2540f43938556f4f5c34288ba216044367b55fa7c90",
+      "bytes": 838777,
+      "items": [
+        {
+          "id": "paper-studio-01",
+          "label": "JOY",
+          "file": "paper-studio-01.png",
+          "sha256": "b44e2d2298d5d609eabb845944f947867804cac8aee8c026b0de111dd4dd153c",
+          "thumb": "thumbs/paper-studio-01.png",
+          "thumbSha256": "4ce95e9fa543664599481850bb91a7f75918356f974ff7617c7f8c527e5c6ec8",
+          "shape": "rect"
+        },
+        {
+          "id": "paper-studio-02",
+          "label": "LOVE",
+          "file": "paper-studio-02.png",
+          "sha256": "51c02f14acf49c40665f44e97b58cc1103b880ebb371d3adc17a082025ab302d",
+          "thumb": "thumbs/paper-studio-02.png",
+          "thumbSha256": "4b0d237d7c54266a353177ae9a60223ebe83dc2e41aabe2353f5dc4fcbe016c1",
+          "shape": "rect"
+        },
+        {
+          "id": "paper-studio-03",
+          "label": "DAY",
+          "file": "paper-studio-03.png",
+          "sha256": "fb182d69c41519afa4254035df3e7d132ea76835c4247d97df9fc8b15ae5d743",
+          "thumb": "thumbs/paper-studio-03.png",
+          "thumbSha256": "125a0a274eac4d4aaf6fcc91b0f6038de67766ed23f4bca2e04fa1eb1e086683",
+          "shape": "rect"
+        },
+        {
+          "id": "paper-studio-04",
+          "label": "NOTE",
+          "file": "paper-studio-04.png",
+          "sha256": "e4691f01fbcaba1d5c9bcb31ac4427b843836064d80f6394a3b599dfedb11575",
+          "thumb": "thumbs/paper-studio-04.png",
+          "thumbSha256": "cb12cc8110be7d3bac39c141233bb702357c0a40f4a5664cbbaa639ba510ad84",
+          "shape": "rect"
+        },
+        {
+          "id": "paper-studio-05",
+          "label": "AHA",
+          "file": "paper-studio-05.png",
+          "sha256": "d89ccc509cb4d559182a91ad1db7a0c2592d723f9393168f3d6896efc63e24e4",
+          "thumb": "thumbs/paper-studio-05.png",
+          "thumbSha256": "bae7344bf2f571b1a16b5b536c2cd680045352b4c2e8160e991472ede9bded49",
+          "shape": "rect"
+        },
+        {
+          "id": "paper-studio-06",
+          "label": "YES",
+          "file": "paper-studio-06.png",
+          "sha256": "2bc921f8b13266172e56258696200e395bfdfb3df4f15f77903d923e442d9190",
+          "thumb": "thumbs/paper-studio-06.png",
+          "thumbSha256": "b80435600a05f0b178e02352411da4ce289fcf8be7da2f3f8d7d1b2eea3ad2c7",
+          "shape": "rect"
+        },
+        {
+          "id": "paper-studio-07",
+          "label": "NOW",
+          "file": "paper-studio-07.png",
+          "sha256": "71f4ab1611106d8701879ba36d75baf55060641e15e5ee6d99c4571f104d3a07",
+          "thumb": "thumbs/paper-studio-07.png",
+          "thumbSha256": "fcdb4dd77cd02191d564666482e736d23c6752f3211f3022ec1eda3f5899df2b",
+          "shape": "rect"
+        },
+        {
+          "id": "paper-studio-08",
+          "label": "HI",
+          "file": "paper-studio-08.png",
+          "sha256": "509ba11787445daf5e96ff631d07617f66e733fcbf0be69b3addfb5cc562a40b",
+          "thumb": "thumbs/paper-studio-08.png",
+          "thumbSha256": "07345faff11c74433ccf04652b97242cc950a2663a7ba3c1d5a7230372609f5d",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "id": "alphabet-paper",
+      "title": "Paper alphabet",
+      "category": "Alphabet",
+      "kind": "sticker",
+      "version": 1,
+      "added": 3,
+      "cover": "covers/alphabet-paper.jpg",
+      "coverSha256": "85709e8270a880bb6347b9ff23ce000001d32871601263c1587987c814b50928",
+      "archive": "packs/alphabet-paper-1.zip",
+      "sha256": "02063fb3c4a1963b3bc783379f6be91b755ac2ffec6649170dc4e11db4d31755",
+      "bytes": 2135937,
+      "items": [
+        {
+          "id": "alphabet-paper-01",
+          "label": "A",
+          "file": "alphabet-paper-01.png",
+          "sha256": "c65e061968b4269bf4edb1b73af93ddc922df87d1443be8ea568714ba454cfb8",
+          "thumb": "thumbs/alphabet-paper-01.png",
+          "thumbSha256": "49411594eda171c9a9edf393af1d96478c83355cd2f60d8ec6111e32999e1256",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-02",
+          "label": "B",
+          "file": "alphabet-paper-02.png",
+          "sha256": "3a3ff2a4b48be9c6c8be77a18be63961afda8292b9254461ef74e3627014b3ef",
+          "thumb": "thumbs/alphabet-paper-02.png",
+          "thumbSha256": "358d83bdc9fcb6a6e7c4af8e593aa160380f8a53124122111d9b4f70749e1e46",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-03",
+          "label": "C",
+          "file": "alphabet-paper-03.png",
+          "sha256": "fce480e1e7ae5568117735dfbbefd509504ae95e0dfb926ee07a938081b1a5b9",
+          "thumb": "thumbs/alphabet-paper-03.png",
+          "thumbSha256": "bef304f97ae2cad5039e743012297e9e89894f7354fadda3a9b13a08a531c49a",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-04",
+          "label": "D",
+          "file": "alphabet-paper-04.png",
+          "sha256": "30ee88a7aea3db23fd6c7e207788b7c3f6734fc79ca72e0f891f5188b5467a5b",
+          "thumb": "thumbs/alphabet-paper-04.png",
+          "thumbSha256": "9acc78e9bf46c543c10a56ce2b5049682a6638ffa63590f17d5f2e9560a70567",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-05",
+          "label": "E",
+          "file": "alphabet-paper-05.png",
+          "sha256": "2867412f7d13999d2568841b7c0c95d28ab976fd3480e074bf55699a3b72324e",
+          "thumb": "thumbs/alphabet-paper-05.png",
+          "thumbSha256": "6cb2bd1b772053f37c2fbae5550864af5c464ca8a13df36e46d61996982bcffd",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-06",
+          "label": "F",
+          "file": "alphabet-paper-06.png",
+          "sha256": "00e98dd4c597dc3665d8927af6ec37dc2bfb924896fd89170703c20bd9e50277",
+          "thumb": "thumbs/alphabet-paper-06.png",
+          "thumbSha256": "874d96ff704422afb2bba4515db5199ec41ee10d6df4be2f6745f4de97fd429c",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-07",
+          "label": "G",
+          "file": "alphabet-paper-07.png",
+          "sha256": "9d48c69996a34af01d8588f55a81233d8d29c64cad1ab2d7f4c8ef511d7ca596",
+          "thumb": "thumbs/alphabet-paper-07.png",
+          "thumbSha256": "557e2bce36ad69efcf89edcee3cab20dab075cf4d9074c973889faf627405e04",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-08",
+          "label": "H",
+          "file": "alphabet-paper-08.png",
+          "sha256": "d067b93729f55c2df5393e2e4def5e5dcd50cea9680fe340be3cd107583970fa",
+          "thumb": "thumbs/alphabet-paper-08.png",
+          "thumbSha256": "ae52bcd79656460651e23a5de55c8a2f45b78ebee228d5e296a4f9dd6106dc7a",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-09",
+          "label": "I",
+          "file": "alphabet-paper-09.png",
+          "sha256": "be32265093d68f59dcdf941a13d8ec3847a6e07c449d5c7530810d248f623f57",
+          "thumb": "thumbs/alphabet-paper-09.png",
+          "thumbSha256": "cb32be3be547db9414801449f55beb675bc843368e24c75322bc28a63c787a1c",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-10",
+          "label": "J",
+          "file": "alphabet-paper-10.png",
+          "sha256": "39a72ac0a54199a2843e6682301474ec4d4fc60c936dd1097bcfda61a9d2abb4",
+          "thumb": "thumbs/alphabet-paper-10.png",
+          "thumbSha256": "cd54615c3cbb0e854843f3464ce10be7ad0e79d15ceaa0452893f60df999a71a",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-11",
+          "label": "K",
+          "file": "alphabet-paper-11.png",
+          "sha256": "1d9d8fc772638ed732791daeb40981a1decc31f4be56b026dcb76d484ed288c3",
+          "thumb": "thumbs/alphabet-paper-11.png",
+          "thumbSha256": "bc01a41da87f731d62a6f082df48cff617f22923dadcb1ef1e4be7c6fc0bbd46",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-12",
+          "label": "L",
+          "file": "alphabet-paper-12.png",
+          "sha256": "0c6bd7998e373c27898dbd8fa1960f85a2fda65c25d6f95d553ff517bc3ca7a5",
+          "thumb": "thumbs/alphabet-paper-12.png",
+          "thumbSha256": "5df5de6ee95eebb4d7a1006f1ad2a3720bddc8a37badf58fb5815b28300dfc67",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-13",
+          "label": "M",
+          "file": "alphabet-paper-13.png",
+          "sha256": "100d595bf501c2f89fb36efe62959ba1fc3f984397f12c10f971fda7b703b642",
+          "thumb": "thumbs/alphabet-paper-13.png",
+          "thumbSha256": "c7f6b933e101d59f00700425125d8b6351f60ad4a9adf7ff0fa8aaa77c282fcb",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-14",
+          "label": "N",
+          "file": "alphabet-paper-14.png",
+          "sha256": "99fa6d895ba07d9f9ea410eb58334b483d83fff6edd03addeb0447d142f08b08",
+          "thumb": "thumbs/alphabet-paper-14.png",
+          "thumbSha256": "dff60b6a46e8209d23714010389bd26f6f09cf566f4d1838692f777fe0f1b236",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-15",
+          "label": "O",
+          "file": "alphabet-paper-15.png",
+          "sha256": "14c7bd37372685eac23c0044e92b9f1233401adc34f9a2676783bb62d6d4a4b9",
+          "thumb": "thumbs/alphabet-paper-15.png",
+          "thumbSha256": "72e30c098605c95a2f14e48d9944f79599871272496debae5ac1341cea1bf9e6",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-16",
+          "label": "P",
+          "file": "alphabet-paper-16.png",
+          "sha256": "32428d37beee1c79dda766a87d859d786edc8d1e9ed0443d1f2755093e26c842",
+          "thumb": "thumbs/alphabet-paper-16.png",
+          "thumbSha256": "7512270bfed7cc9eca3685bef5035c17a11c5ce72ce27d10d9a5671ef08ae55d",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-17",
+          "label": "Q",
+          "file": "alphabet-paper-17.png",
+          "sha256": "878fdd2649fb8b57cdd89ab68b1515d1fdf2ef7fda3c3aca140a129c8e66252a",
+          "thumb": "thumbs/alphabet-paper-17.png",
+          "thumbSha256": "aa09caedd7fffa4d7ee7841ef6676055d6092e103774e4a5d28694968d7a0e97",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-18",
+          "label": "R",
+          "file": "alphabet-paper-18.png",
+          "sha256": "bb30502b49195936de5488ad477014f3f8adcb0fac22b97ad312a91b392613f0",
+          "thumb": "thumbs/alphabet-paper-18.png",
+          "thumbSha256": "0c498c05bb4a809836eb542b069b8ab02940c4418ccf7af5bbbc08618dd517c2",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-19",
+          "label": "S",
+          "file": "alphabet-paper-19.png",
+          "sha256": "b39a89040b227869944bb7372916fe01dedfcb648effd718aea51d3becd38318",
+          "thumb": "thumbs/alphabet-paper-19.png",
+          "thumbSha256": "036b382e0c63050fb3cb7933c291d3269b34195fe8e5f666a7dd1adae6ff2d03",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-20",
+          "label": "T",
+          "file": "alphabet-paper-20.png",
+          "sha256": "aa0fd0f788e29282ae344e050b6d4165fd25025bd40f118510f28fd029168d6b",
+          "thumb": "thumbs/alphabet-paper-20.png",
+          "thumbSha256": "c5fbdb8d0906317b15c82ea9c42c8c90c0d246f810565ad9501f3cb5c278c511",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-21",
+          "label": "U",
+          "file": "alphabet-paper-21.png",
+          "sha256": "9d1b3bc6b43a8662415e12f4123f235fc7b9ea6df867ab210fbd67a0467eec1b",
+          "thumb": "thumbs/alphabet-paper-21.png",
+          "thumbSha256": "2a8954738ae409e29982c22af87c1279542c93769f76dbd73a5cc1c825c93fb3",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-22",
+          "label": "V",
+          "file": "alphabet-paper-22.png",
+          "sha256": "263677b38a23d6728d38b0208877baed3fd545605db66811188f5b8ac43d81ca",
+          "thumb": "thumbs/alphabet-paper-22.png",
+          "thumbSha256": "4b9cf360dc67d27decf09114f2f0b3b1df05904dfbd8a12083eb10fe1ce35106",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-23",
+          "label": "W",
+          "file": "alphabet-paper-23.png",
+          "sha256": "254dc32829dacc2c8107813aee463151059fb5b0c2d6306354177e8d95110050",
+          "thumb": "thumbs/alphabet-paper-23.png",
+          "thumbSha256": "abc7a28a3b5908c30602680694dd0e56850f5a7fa4b4f1d8c0eb60d753895984",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-24",
+          "label": "X",
+          "file": "alphabet-paper-24.png",
+          "sha256": "85c311fd8e4f2ce41071fe768efd21c68d4f09a547c4d99019ec6634c1dbd707",
+          "thumb": "thumbs/alphabet-paper-24.png",
+          "thumbSha256": "4f63375bfeef7c6859d21d87a57a78eb33bfde0337fce4d99df3e7ed019b7efb",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-25",
+          "label": "Y",
+          "file": "alphabet-paper-25.png",
+          "sha256": "89863980a10334fd79aaa372943037c85404388808e8a8d119df67fb11829864",
+          "thumb": "thumbs/alphabet-paper-25.png",
+          "thumbSha256": "524d24d797ad545d002664c4f6b216c9420666adc42d57e0a5c4a49304cfcfa6",
+          "shape": "rect"
+        },
+        {
+          "id": "alphabet-paper-26",
+          "label": "Z",
+          "file": "alphabet-paper-26.png",
+          "sha256": "9998aa8b106c5da53fcd34eb845c5110223d078acceee32f966d5ffb7fd649c3",
+          "thumb": "thumbs/alphabet-paper-26.png",
+          "thumbSha256": "347c421dd24f8f1119caf1057910dcaccb5d74c290180fc51ee00254adab8ce2",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "id": "celestial-notes",
+      "title": "Celestial notes",
+      "category": "Decorations",
+      "kind": "sticker",
+      "version": 1,
+      "added": 4,
+      "cover": "covers/celestial-notes.jpg",
+      "coverSha256": "78cd73639c78b63bb5eff1e57ebf99a3c9757a0f9f9d098f4b517dd7c086ac22",
+      "archive": "packs/celestial-notes-1.zip",
+      "sha256": "d7c2ded3a3ed0e62b7f6d3e93d28ace3f4ee436138773685267b7665ef3307b4",
+      "bytes": 281622,
+      "items": [
+        {
+          "id": "celestial-notes-01",
+          "label": "Sun",
+          "file": "celestial-notes-01.png",
+          "sha256": "196a0e3d4322739c25aeaeef6dcc79f49810e3f8801830bd3e11bdcbd9384836",
+          "thumb": "thumbs/celestial-notes-01.png",
+          "thumbSha256": "dc251b9973fcace7421d809dccb91603c43e17311ef6fc0b5606c7b7be372536",
+          "shape": "rect"
+        },
+        {
+          "id": "celestial-notes-02",
+          "label": "Moon",
+          "file": "celestial-notes-02.png",
+          "sha256": "6a60941d89dfd815e88549d07319eecefc17ac4d002385234813c5c88eaac037",
+          "thumb": "thumbs/celestial-notes-02.png",
+          "thumbSha256": "be2e7c961993dff5e64402a5affa9c74db32c1b79801abd27e06fc20a7309550",
+          "shape": "rect"
+        },
+        {
+          "id": "celestial-notes-03",
+          "label": "Sparkle",
+          "file": "celestial-notes-03.png",
+          "sha256": "d50fe51a62b9cf59bf893e8684190152da06f0cb4fb4883e93e405fda0351e14",
+          "thumb": "thumbs/celestial-notes-03.png",
+          "thumbSha256": "f8859e2b4727328a2c7a5aac28b97609c5f14ec86403d08679d69a1ec553c8f3",
+          "shape": "rect"
+        },
+        {
+          "id": "celestial-notes-04",
+          "label": "Orbit",
+          "file": "celestial-notes-04.png",
+          "sha256": "7ebafced46604b6f7ba13858e6956ab85e215ac257e8ba0f778931fb1c131f19",
+          "thumb": "thumbs/celestial-notes-04.png",
+          "thumbSha256": "cc943ec698bb56b84080c64da62aad331d921b57262e576acb73c798e50019f1",
+          "shape": "rect"
+        },
+        {
+          "id": "celestial-notes-05",
+          "label": "Dawn",
+          "file": "celestial-notes-05.png",
+          "sha256": "9bb7a00c13509ae1d8c3001453590f748ae7b8d797f4da8edbe1605d539e2a4c",
+          "thumb": "thumbs/celestial-notes-05.png",
+          "thumbSha256": "5df3757f2ef9ecfd63b6e157900286d0d619fa5f732531f5aeb5605f4523154c",
+          "shape": "rect"
+        },
+        {
+          "id": "celestial-notes-06",
+          "label": "Crescent",
+          "file": "celestial-notes-06.png",
+          "sha256": "c75831c38142a7fbc522e1d2d2701747d1fd57755d3dfd278a4ace20e515a457",
+          "thumb": "thumbs/celestial-notes-06.png",
+          "thumbSha256": "4c2505b50720802f72f6de3d1b01045ba15b5f9ec4464538583af7c186d3f743",
+          "shape": "rect"
+        },
+        {
+          "id": "celestial-notes-07",
+          "label": "Stardust",
+          "file": "celestial-notes-07.png",
+          "sha256": "ce6e7d37b5a4cda87e94becccb137d5f8b1e9dd468878bc81cfa61489e3d02a9",
+          "thumb": "thumbs/celestial-notes-07.png",
+          "thumbSha256": "93d4cf169fee16e949a1dc57bb8946298ff7ab039034f8462a784c7b792f9187",
+          "shape": "rect"
+        },
+        {
+          "id": "celestial-notes-08",
+          "label": "Planet",
+          "file": "celestial-notes-08.png",
+          "sha256": "de36e4f00aa0d3219273183dcc3c605728a84df00d2bf3498f968b75adb29005",
+          "thumb": "thumbs/celestial-notes-08.png",
+          "thumbSha256": "bcabbade021fc7ecd23f93e3b1d730980402ecacf4f9a17f769f4a22ef141894",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "id": "botanical-ink",
+      "title": "Botanical ink",
+      "category": "Botanical",
+      "kind": "sticker",
+      "version": 1,
+      "added": 5,
+      "cover": "covers/botanical-ink.jpg",
+      "coverSha256": "1f6eb82fdc5ba9eda8fd67e2e2824a495006cab4fef009b9a431c03cca066fc3",
+      "archive": "packs/botanical-ink-1.zip",
+      "sha256": "6214c35d0dd694e795de414fa2364195d34368cef408a9998cd0d7f6a4c3b98a",
+      "bytes": 282354,
+      "items": [
+        {
+          "id": "botanical-ink-01",
+          "label": "Sprig",
+          "file": "botanical-ink-01.png",
+          "sha256": "0ff05b86c39aa37dfb23e508060378a0399416af6dc120522d5868551f9de9a8",
+          "thumb": "thumbs/botanical-ink-01.png",
+          "thumbSha256": "8e640c5b665cd8a179d607c670264e3e352a0a447f74d508c53e19b09a31c7d9",
+          "shape": "rect"
+        },
+        {
+          "id": "botanical-ink-02",
+          "label": "Daisy",
+          "file": "botanical-ink-02.png",
+          "sha256": "bba730dc3b0033d9bf717ef762a4dd37799ef6fec8c5f02eea76015be45d0292",
+          "thumb": "thumbs/botanical-ink-02.png",
+          "thumbSha256": "d9376f6a96053f5d25cb5fcd85c9d367bea93707c52214abdc798914ada3d523",
+          "shape": "rect"
+        },
+        {
+          "id": "botanical-ink-03",
+          "label": "Tulip",
+          "file": "botanical-ink-03.png",
+          "sha256": "1f25bc81883a875684ee63dc7cd485d9ce86947f4ba9b0e5d1b4b1d1a99236f7",
+          "thumb": "thumbs/botanical-ink-03.png",
+          "thumbSha256": "9d916bcc78d65e122b820862010ab2cf89a4541677cd9cfaeb15c63b674199e6",
+          "shape": "rect"
+        },
+        {
+          "id": "botanical-ink-04",
+          "label": "Fern",
+          "file": "botanical-ink-04.png",
+          "sha256": "3a0a1e128781db69eabfce9c8ab5cc512e41cb941cc1d5cb1345ba8a9fc56e56",
+          "thumb": "thumbs/botanical-ink-04.png",
+          "thumbSha256": "92dba2a5e5fe3c14cce1c1690ffbb81ab8a51496d92233c0684f7cf0120819f8",
+          "shape": "rect"
+        },
+        {
+          "id": "botanical-ink-05",
+          "label": "Bloom",
+          "file": "botanical-ink-05.png",
+          "sha256": "9ea0c61dfb414eb4e3ec6fa45fbff59537333e2e4feea247fdfead0517ef2448",
+          "thumb": "thumbs/botanical-ink-05.png",
+          "thumbSha256": "ad73aed961290826d782a24bc62ef6be477e735dd887386559a08ed4230a0445",
+          "shape": "rect"
+        },
+        {
+          "id": "botanical-ink-06",
+          "label": "Wildflower",
+          "file": "botanical-ink-06.png",
+          "sha256": "01e347585debb396d030e925f29be899a38239da6e32f39e2df1bf44bdf385c5",
+          "thumb": "thumbs/botanical-ink-06.png",
+          "thumbSha256": "080ed9998a972b33c73e8972c074be82c04b8c83840117c75874fe8f18c84c32",
+          "shape": "rect"
+        },
+        {
+          "id": "botanical-ink-07",
+          "label": "Olive",
+          "file": "botanical-ink-07.png",
+          "sha256": "8b68fc9a6910f23c9fee761c97aa06ba3b7fc85570aaa140c343c2945d0d90b0",
+          "thumb": "thumbs/botanical-ink-07.png",
+          "thumbSha256": "cc33b80fc65d6c24f325d4cb30bd7476e37f32a1f4942b44dcda7f5f175ad153",
+          "shape": "rect"
+        },
+        {
+          "id": "botanical-ink-08",
+          "label": "Peony",
+          "file": "botanical-ink-08.png",
+          "sha256": "fe77ba7c1472acb04142bbd4328b125ccae70a0d96cf5a9ffd35b37ce9a8a767",
+          "thumb": "thumbs/botanical-ink-08.png",
+          "thumbSha256": "956e15a026f806cd0c8960634debe555dec2442360c68b6a86ef90d024593bf9",
+          "shape": "rect"
+        },
+        {
+          "id": "botanical-ink-09",
+          "label": "Garden",
+          "file": "botanical-ink-09.png",
+          "sha256": "36183ccdfea4e5818dd04b23a5d75bbbd63962787d81eb69e86c9361745144d8",
+          "thumb": "thumbs/botanical-ink-09.png",
+          "thumbSha256": "e43378f3e19c93c06eb4a6039df841de6c9312542e7e971c21903c2ee8cc86f4",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "id": "editorial-dividers",
+      "title": "Editorial dividers",
+      "category": "Decorations",
+      "kind": "sticker",
+      "version": 1,
+      "added": 6,
+      "cover": "covers/editorial-dividers.jpg",
+      "coverSha256": "e159751e658958eb5588cfc48fa1cfdf84ff1c9ce43a1fa6fe5426dfd50de606",
+      "archive": "packs/editorial-dividers-1.zip",
+      "sha256": "bc8311bbee486773424658db7927a6e182a990f0bf83cf04e3a59415b2eab354",
+      "bytes": 4866,
+      "items": [
+        {
+          "id": "editorial-dividers-01",
+          "label": "Diamond",
+          "file": "editorial-dividers-01.png",
+          "sha256": "57ccc400ad49d70221d2742c6b91f9a59af9d0e5107bf6aba82bdb655495d17b",
+          "thumb": "thumbs/editorial-dividers-01.png",
+          "thumbSha256": "9ea9620023d98a1ddfac522ad8ea9c499cf864962a2a1bd0ce35f95462f1d15d",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-dividers-02",
+          "label": "Dotted",
+          "file": "editorial-dividers-02.png",
+          "sha256": "3b4855ecb07222ab37dc6cb47f0e01b9c2183e8b9785bdfad949ace46ebf6c81",
+          "thumb": "thumbs/editorial-dividers-02.png",
+          "thumbSha256": "1fac45abc078e2f26a0e5827a64b54b99c10f30cc3272673cc61cebd8402396f",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-dividers-03",
+          "label": "Double",
+          "file": "editorial-dividers-03.png",
+          "sha256": "0d38cd253eee74f12cb46c922b8a17d44112e53e104b1883ae0418f5aec43290",
+          "thumb": "thumbs/editorial-dividers-03.png",
+          "thumbSha256": "2e6e056d96cc05bd51b60c1ee9f85b07ddb711591820541af6ceed9b346a9950",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-dividers-04",
+          "label": "Wave",
+          "file": "editorial-dividers-04.png",
+          "sha256": "217b6bcaf925663ad9fae4136d8111aa9eba4bb7a73577685b80a66f0e592a59",
+          "thumb": "thumbs/editorial-dividers-04.png",
+          "thumbSha256": "76dc5a8d86fb6ee16fba05ea3586a1941fbe1b23daca85f56acd3b9863327def",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-dividers-05",
+          "label": "Star",
+          "file": "editorial-dividers-05.png",
+          "sha256": "a2d052480db52ed99b47422e3a16d8ed98ed02b031ae3ab7abd160ce366e5c8a",
+          "thumb": "thumbs/editorial-dividers-05.png",
+          "thumbSha256": "e0b12133dd6f259db854adef0b832a1ec6776e729083d489a720095c1078f655",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-dividers-06",
+          "label": "Pearls",
+          "file": "editorial-dividers-06.png",
+          "sha256": "99c4c8fb747ee1495b0ec37ca2b4c4cde831af2d2c972d5cc9f5257719755314",
+          "thumb": "thumbs/editorial-dividers-06.png",
+          "thumbSha256": "d740e78f46d0294682981bf4ea9abf70e3ca25b968467a7dd7d766ae62f0f1d8",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-dividers-07",
+          "label": "Ornament",
+          "file": "editorial-dividers-07.png",
+          "sha256": "1d0529b242ab1e3e897b0265ec7b8b73858ffff6a9fc1c5f790c946ab14676be",
+          "thumb": "thumbs/editorial-dividers-07.png",
+          "thumbSha256": "32f99f228172f94ca7b1c32c0981076c2d8d39dbf589ca5acaaa59a9b0ad8e45",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-dividers-08",
+          "label": "Ripple",
+          "file": "editorial-dividers-08.png",
+          "sha256": "6df826edf9cbb50dee3dfb744b7a86f206afdb1760e6d4ba1fb154779be868ae",
+          "thumb": "thumbs/editorial-dividers-08.png",
+          "thumbSha256": "127e153f5279b7fe8cd7369d8e5dded6caaeee12267f2c81c44097e5a98a32d2",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "id": "little-friends",
+      "title": "Little friends",
+      "category": "Animals",
+      "kind": "sticker",
+      "version": 1,
+      "added": 7,
+      "cover": "covers/little-friends.jpg",
+      "coverSha256": "63aa4ef05ca7e0d2466d39d3b5b0d7617fb7f91c262ff0f906817f56881370a2",
+      "archive": "packs/little-friends-1.zip",
+      "sha256": "884bf4178e157b55de9304eb8a3031b311c921f4e59d43eafcc974f5bf1cc42e",
+      "bytes": 328876,
+      "items": [
+        {
+          "id": "little-friends-01",
+          "label": "Cat",
+          "file": "little-friends-01.png",
+          "sha256": "4fcd60501aa528e236e02068f1de396c0e8fb1e0b7c4c32e31a773becc7d3a13",
+          "thumb": "thumbs/little-friends-01.png",
+          "thumbSha256": "e49757c74d7a2ccc7d255849871b5864348f941bb008805008737c98fa0f5aec",
+          "shape": "rect"
+        },
+        {
+          "id": "little-friends-02",
+          "label": "Rabbit",
+          "file": "little-friends-02.png",
+          "sha256": "bdd2887ec40eb1bfdb4d185b2511222f8fa1bcb491cb241324fae3a552ee9924",
+          "thumb": "thumbs/little-friends-02.png",
+          "thumbSha256": "d6aa83c3180dfe85411da48ed7aff7aeb55e542999db684f5453b813cb635cc8",
+          "shape": "rect"
+        },
+        {
+          "id": "little-friends-03",
+          "label": "Bear",
+          "file": "little-friends-03.png",
+          "sha256": "759939159702dc2465ec2836d33d1f33a6d77c2fde757d01688d9ab1da183ec7",
+          "thumb": "thumbs/little-friends-03.png",
+          "thumbSha256": "4069b47878f240a5e5154cd8b2e112053e0c9d4a6f09ee9e2dd9de9c0814ee77",
+          "shape": "rect"
+        },
+        {
+          "id": "little-friends-04",
+          "label": "Fox",
+          "file": "little-friends-04.png",
+          "sha256": "541c96c07e76b4fd962e776a5afba110ce725faf785781ddd85915234a1d3624",
+          "thumb": "thumbs/little-friends-04.png",
+          "thumbSha256": "daf116b405396a59194b074657d4fa30c4010e86cade7c6f7b253d9a3a0b176e",
+          "shape": "rect"
+        },
+        {
+          "id": "little-friends-05",
+          "label": "Bunny",
+          "file": "little-friends-05.png",
+          "sha256": "fb1c1548ff3035856cba01105290c610b441a77dd56b69e09b0bf9fa27eede35",
+          "thumb": "thumbs/little-friends-05.png",
+          "thumbSha256": "c97f0857e8333d69218074a92a3019b49c3c085840897a758a495cab4def6e67",
+          "shape": "rect"
+        },
+        {
+          "id": "little-friends-06",
+          "label": "Cub",
+          "file": "little-friends-06.png",
+          "sha256": "1456c8d9c6313c3af274a59caef0086e1ff634b10f9bb654de69dfcb759a1c12",
+          "thumb": "thumbs/little-friends-06.png",
+          "thumbSha256": "bf4c20005e2246ee658363aa98a8a2827d47d5b1ff71ec4761a855768dfae775",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "id": "soft-3d",
+      "title": "Soft 3D",
+      "category": "3D",
+      "kind": "sticker",
+      "version": 1,
+      "added": 8,
+      "cover": "covers/soft-3d.jpg",
+      "coverSha256": "71bb3da8b742fea77c28604bc34457d80a8ade736a85516dfb55903e0bf112c7",
+      "archive": "packs/soft-3d-1.zip",
+      "sha256": "a99fd5c65869b9fb6cb9e5e64a79f75404ec6baf6ec25706aeeb23007d3d4fe0",
+      "bytes": 189375,
+      "items": [
+        {
+          "id": "soft-3d-01",
+          "label": "Sphere",
+          "file": "soft-3d-01.png",
+          "sha256": "5810022b49c21ddba2d4f01af921587ffab3e61a4f47c2782e408c86019bccdc",
+          "thumb": "thumbs/soft-3d-01.png",
+          "thumbSha256": "36deb787e7115a04897976a3bbeb2c75c27bbca72053b89f8b3324b65e25597c",
+          "shape": "rect"
+        },
+        {
+          "id": "soft-3d-02",
+          "label": "Soft square",
+          "file": "soft-3d-02.png",
+          "sha256": "62582af1e7e29209c72c8bad9881b6ddf94fb92b2555a8a77e31164e73082ef6",
+          "thumb": "thumbs/soft-3d-02.png",
+          "thumbSha256": "4e8c0e9aaf8c28ed3a21bc7e4debefd1f8b4bd4cdf06d18001e9b58f16d685c6",
+          "shape": "rect"
+        },
+        {
+          "id": "soft-3d-03",
+          "label": "Gem",
+          "file": "soft-3d-03.png",
+          "sha256": "c5eac171ea9b8f244036aa3184389237a86d6e4e837ef419c5db43e810c81939",
+          "thumb": "thumbs/soft-3d-03.png",
+          "thumbSha256": "60393c796c4a5e004321cb67499bde8f497cc433be9bff1fc73cbf7a7d0ac22e",
+          "shape": "rect"
+        },
+        {
+          "id": "soft-3d-04",
+          "label": "Star",
+          "file": "soft-3d-04.png",
+          "sha256": "1cec82fb62e6d09b7c4f65708f0b9f000ea424348d745bf85553f165a07c3dc5",
+          "thumb": "thumbs/soft-3d-04.png",
+          "thumbSha256": "b98d6ac658b1902162e69bddf112b717d640f276ba2aaf7a5625459a7c598673",
+          "shape": "rect"
+        },
+        {
+          "id": "soft-3d-05",
+          "label": "Pearl",
+          "file": "soft-3d-05.png",
+          "sha256": "27fd1a2f0dfdff9a0abf0843b215a36c2f0282fd37653ce5f94e6c00fbe7743d",
+          "thumb": "thumbs/soft-3d-05.png",
+          "thumbSha256": "de9ad9af49e8f5029a3cb04e907facf8214e7e2898507a6dac8b2e4c8724c936",
+          "shape": "rect"
+        },
+        {
+          "id": "soft-3d-06",
+          "label": "Rounded tile",
+          "file": "soft-3d-06.png",
+          "sha256": "c906448ca99097602dbe0b8490b7c18b3459653fb8a94a721c22d3b67adddf6c",
+          "thumb": "thumbs/soft-3d-06.png",
+          "thumbSha256": "61ff4ca7dbd8e2563e0b7c8aeee9aefb308ce1f9b033efef1b3de0f79cc53e45",
+          "shape": "rect"
+        },
+        {
+          "id": "soft-3d-07",
+          "label": "Crystal",
+          "file": "soft-3d-07.png",
+          "sha256": "efae715a5e11e008d5e46eb02cfadf43147ecd8b8f078ebb737af80f24f2f9bc",
+          "thumb": "thumbs/soft-3d-07.png",
+          "thumbSha256": "47f75fdd4285b1a80a2f96d88faf6e57cda2303db980d19bfc9d82b8e5d4b957",
+          "shape": "rect"
+        },
+        {
+          "id": "soft-3d-08",
+          "label": "Pop star",
+          "file": "soft-3d-08.png",
+          "sha256": "80a5d8560eda38ad83d334317863b67bb8ee1ed582ff362c4f9bc344c665d45e",
+          "thumb": "thumbs/soft-3d-08.png",
+          "thumbSha256": "b59e23ca91c108ab380e6635e16efc1fff48ff57ce653d70071194072dc47089",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "id": "analog-frames",
+      "title": "Analog frames",
+      "category": "Film",
+      "kind": "frame",
+      "version": 1,
+      "added": 9,
+      "cover": "covers/analog-frames.jpg",
+      "coverSha256": "42f3ac99409a9e196cfacd883935ce7f6e86cabdbfa966387d1c47dcb7a5a9ea",
+      "archive": "packs/analog-frames-1.zip",
+      "sha256": "d2f419e523a3e16f8c49f8280f9852e9a4844b1ed9ed7c3e5e93e6d8ab127b6b",
+      "bytes": 110195,
+      "items": [
+        {
+          "id": "analog-frames-01",
+          "label": "Gold line",
+          "file": "analog-frames-01.png",
+          "sha256": "3abf952bdd404a37b3fb969561ceb47c5d88c1ad1876366ea1bd88ce173d22f0",
+          "thumb": "thumbs/analog-frames-01.png",
+          "thumbSha256": "bbb50a12c264c7e2e459808dd677a3f6c6d513b3cf2218b023c83e6021e6ef86",
+          "shape": "minimal"
+        },
+        {
+          "id": "analog-frames-02",
+          "label": "Dark film",
+          "file": "analog-frames-02.png",
+          "sha256": "262ecf574dd68a28dd53d347cf724d44a4cde51f6d918da6f54de3330f866c9d",
+          "thumb": "thumbs/analog-frames-02.png",
+          "thumbSha256": "5b39fa1d71f07d964b2c0fa9087e33cf302acae307b2f85721a567297b239df1",
+          "shape": "film"
+        },
+        {
+          "id": "analog-frames-03",
+          "label": "Instant",
+          "file": "analog-frames-03.png",
+          "sha256": "b055e921306be6487baaae96885f124b978ded2d1ba76ba9d0cd12194c730803",
+          "thumb": "thumbs/analog-frames-03.png",
+          "thumbSha256": "8fdbec3c7bbfdb8047b010443700c909ba4340058b5cfe65728e1cf20b5d1f5a",
+          "shape": "polaroid"
+        },
+        {
+          "id": "analog-frames-04",
+          "label": "Rose line",
+          "file": "analog-frames-04.png",
+          "sha256": "abc37d6ea42773a7e79a94bf4fd4baba14d6d693f88da4d5ac33c61eb11de536",
+          "thumb": "thumbs/analog-frames-04.png",
+          "thumbSha256": "56dfb2502f4939b8bb3aa38607a0943c61d67ec0073789e540fcc580c50f26d2",
+          "shape": "minimal"
+        },
+        {
+          "id": "analog-frames-05",
+          "label": "Film strip",
+          "file": "analog-frames-05.png",
+          "sha256": "2fc209eaa211559c5d54909774f451f9a5ef37536297c628ae2d1cdbac91765a",
+          "thumb": "thumbs/analog-frames-05.png",
+          "thumbSha256": "705d196b8750ed986f595dc1d3a03b83811480e28257909d9ccb0ae6c5b67e6f",
+          "shape": "film"
+        },
+        {
+          "id": "analog-frames-06",
+          "label": "Postcard",
+          "file": "analog-frames-06.png",
+          "sha256": "382d787e0254c2681b55354670e2b8a36add650c64c678bfa8db36babcd8f300",
+          "thumb": "thumbs/analog-frames-06.png",
+          "thumbSha256": "2281bcd63bce41cc915ef7d08bfe61881d2dcee85a777ee39f1305d654fe829e",
+          "shape": "polaroid"
+        }
+      ]
+    },
+    {
+      "id": "gallery-frames",
+      "title": "Gallery classics",
+      "category": "Classic",
+      "kind": "frame",
+      "version": 1,
+      "added": 10,
+      "cover": "covers/gallery-frames.jpg",
+      "coverSha256": "b954008962da9cb1b68de2c0c2054f6ecbba216e05066fa2a088fa8f06a009de",
+      "archive": "packs/gallery-frames-1.zip",
+      "sha256": "b1d8d19c4947352207d1beebc3d3fd26acacb29a4076905c9745ef7a7e36c4ee",
+      "bytes": 269070,
+      "items": [
+        {
+          "id": "gallery-frames-01",
+          "label": "Ivory",
+          "file": "gallery-frames-01.png",
+          "sha256": "7456f3838bfbbf0cfd0da8a2faf93bf6b16e9f14febb13a1f4d9ea5cbaadbb87",
+          "thumb": "thumbs/gallery-frames-01.png",
+          "thumbSha256": "8ea0016c799104816e8749548970f2d47c5f1b48ce0d8e4d6af4a3cda7c84ac3",
+          "shape": "double"
+        },
+        {
+          "id": "gallery-frames-02",
+          "label": "Brass",
+          "file": "gallery-frames-02.png",
+          "sha256": "ccf2f904e8a56fcf90d17f77d4108f2156e9c791c9c485ac27f8a75136d8b8b6",
+          "thumb": "thumbs/gallery-frames-02.png",
+          "thumbSha256": "a4c3a7f27e6418f03630eb4bd7f4fcea9fabb8fb70c14d6a4a3e0496a40b7568",
+          "shape": "double"
+        },
+        {
+          "id": "gallery-frames-03",
+          "label": "Sage",
+          "file": "gallery-frames-03.png",
+          "sha256": "484475fd3ccb8e13fc41663fef7ffebbc01a5cfe1f03a2902f294035deaae478",
+          "thumb": "thumbs/gallery-frames-03.png",
+          "thumbSha256": "f210a11e8ed6e484cd3863acd889e3d0442be15e3078ce4e5bc26dcc5bd3e519",
+          "shape": "double"
+        },
+        {
+          "id": "gallery-frames-04",
+          "label": "Ink",
+          "file": "gallery-frames-04.png",
+          "sha256": "d512c1d92d7c3f370ebf6a1db9cb4d62096f8828de09251a58349f08a9b7ac30",
+          "thumb": "thumbs/gallery-frames-04.png",
+          "thumbSha256": "3dadffc3eaae17ee59c34c264a0eeed947a9d93a693bf199cdb3c2380649cdd3",
+          "shape": "double"
+        },
+        {
+          "id": "gallery-frames-05",
+          "label": "Rose",
+          "file": "gallery-frames-05.png",
+          "sha256": "8ecb3bf9b9e337832c5f130e74751251df41f1aa1a11560f5a4c195e434caba2",
+          "thumb": "thumbs/gallery-frames-05.png",
+          "thumbSha256": "50422cff1424ccf330e9ad4ed75daccabcc727585f1270c6456e00b1e2971478",
+          "shape": "double"
+        },
+        {
+          "id": "gallery-frames-06",
+          "label": "Blue",
+          "file": "gallery-frames-06.png",
+          "sha256": "188294e52f5249ddf443183d025ebd7c444918b248dd28713d588d048852382f",
+          "thumb": "thumbs/gallery-frames-06.png",
+          "thumbSha256": "cb76a6e2cba6cc5fb020c9c21c842b8f88b0d528bdb02667c1b628917f601ab0",
+          "shape": "double"
+        }
+      ]
+    },
+    {
+      "id": "journal-frames",
+      "title": "Journal frames",
+      "category": "Paper",
+      "kind": "frame",
+      "version": 1,
+      "added": 11,
+      "cover": "covers/journal-frames.jpg",
+      "coverSha256": "7eb76fe1e2f907f75bb6fd45a7e7899c5d1bc1e0fb979331c59178c4acb1e2b1",
+      "archive": "packs/journal-frames-1.zip",
+      "sha256": "10721702b4a8f758c8abe268a87be0bda3303ae69779c308d3304abec454fe9e",
+      "bytes": 331410,
+      "items": [
+        {
+          "id": "journal-frames-01",
+          "label": "Field notes",
+          "file": "journal-frames-01.png",
+          "sha256": "d2cf8bf63ead972cfb7c4201a2a720975c5aab6e4395d7ba48384b14778fbcc2",
+          "thumb": "thumbs/journal-frames-01.png",
+          "thumbSha256": "9022846f72f07e6daf42e0197229d2ba2c5391b665c05752a1ec9d4dec9605b5",
+          "shape": "polaroid"
+        },
+        {
+          "id": "journal-frames-02",
+          "label": "Memories",
+          "file": "journal-frames-02.png",
+          "sha256": "0bf9e7b4134b4422f752498f48f715e939235cc5f973e32f9a2be60cdf730e82",
+          "thumb": "thumbs/journal-frames-02.png",
+          "thumbSha256": "f2a6f73631a9e7e220da58f8a3297268347119b33d06097d727bb2d864ce7fd9",
+          "shape": "polaroid"
+        },
+        {
+          "id": "journal-frames-03",
+          "label": "Sunday",
+          "file": "journal-frames-03.png",
+          "sha256": "d9b19d0a46ceddf19b4319592ade996b337c5e5ebf52b344a0b6d2997c0abd91",
+          "thumb": "thumbs/journal-frames-03.png",
+          "thumbSha256": "ac2b2d622fbabacdf239d6c2ef54e3d8a17f883a2e13a398d6f837c82c50beb3",
+          "shape": "polaroid"
+        },
+        {
+          "id": "journal-frames-04",
+          "label": "Lovely",
+          "file": "journal-frames-04.png",
+          "sha256": "94f4c4f46e1ff0e49e6f7c0d5bdd872a4680f430a51f075e05590844ad07ef3d",
+          "thumb": "thumbs/journal-frames-04.png",
+          "thumbSha256": "1110c5e49cfe83dad4979538780a88675f4b165740375b0268f98905de8077f7",
+          "shape": "polaroid"
+        },
+        {
+          "id": "journal-frames-05",
+          "label": "Journey",
+          "file": "journal-frames-05.png",
+          "sha256": "80ab9b54d29190221e59205a9c17433565f74cf17831dd23346a4ecf260ca41c",
+          "thumb": "thumbs/journal-frames-05.png",
+          "thumbSha256": "4e94395a1da7aec95166c82058da2cd17415730e797605d72d0cdab9ead4f2ca",
+          "shape": "polaroid"
+        },
+        {
+          "id": "journal-frames-06",
+          "label": "Moments",
+          "file": "journal-frames-06.png",
+          "sha256": "fe1dd7e26c668ac43a0710b3c129471df7584b463e97c119b15600b8d1c4372a",
+          "thumb": "thumbs/journal-frames-06.png",
+          "thumbSha256": "72b6a5f324bc256c14465d30928f9fcc55f15443b35cbe36fca286c96f16d393",
+          "shape": "polaroid"
+        }
+      ]
+    },
+    {
+      "id": "travel-postcards",
+      "title": "Travel postcards",
+      "category": "Travel",
+      "kind": "sticker",
+      "version": 1,
+      "added": 100,
+      "cover": "covers/travel-postcards.jpg",
+      "coverSha256": "a1620b96033f73f7b3b24ef8d4189e536401740174ba95c8ea536a6f428e8a57",
+      "archive": "packs/travel-postcards-1.zip",
+      "sha256": "93c790ca77bf7d55fe6bd2ddd27b07d6e8f9db0afbcfd1d35cb7d1ad54f4b254",
+      "bytes": 863197,
+      "items": [
+        {
+          "id": "travel-postcards-01",
+          "label": "Coastal journal",
+          "file": "travel-postcards-01.png",
+          "sha256": "e6aed3219ebded01a1502515aa53eeabc5bad325b35c29faf10363539000931b",
+          "thumb": "thumbs/travel-postcards-01.png",
+          "thumbSha256": "e2d4a7a511632e81a1f2480c49d826acdff3eaf5136cc02b2246ac099f734cf1",
+          "shape": "rect"
+        },
+        {
+          "id": "travel-postcards-02",
+          "label": "City escape",
+          "file": "travel-postcards-02.png",
+          "sha256": "48520c00bae1c01c7e735de0253f18ff9f7ce3648ecef5ef43cec3606cff88fb",
+          "thumb": "thumbs/travel-postcards-02.png",
+          "thumbSha256": "52568ea361ca5ed2aecc550d4b29c7c02ac562daef181c69b27b47143c8756f2",
+          "shape": "rect"
+        },
+        {
+          "id": "travel-postcards-03",
+          "label": "Slow mornings",
+          "file": "travel-postcards-03.png",
+          "sha256": "862cd361362144ccd5f3c28c19cf45c511243927129357eeaddd3e96dd07de14",
+          "thumb": "thumbs/travel-postcards-03.png",
+          "thumbSha256": "9307a3c60f43d4c2ab5ca9dcaea4dd48902f96998ee50320b33608950c18e638",
+          "shape": "rect"
+        },
+        {
+          "id": "travel-postcards-04",
+          "label": "Studio days",
+          "file": "travel-postcards-04.png",
+          "sha256": "46ee7b910177999ee5266e377be9a9848ac27bda7cbed79c6de727667db888d4",
+          "thumb": "thumbs/travel-postcards-04.png",
+          "thumbSha256": "c25e065a937d4e3b16456761ef12b8554ae44e5e639722bc62bdd9aca0046f93",
+          "shape": "rect"
+        },
+        {
+          "id": "travel-postcards-05",
+          "label": "Weekend away",
+          "file": "travel-postcards-05.png",
+          "sha256": "f16f1f08844187ea34b1877e99acf15d7e331ee3d1562f8a4bc45444ef68b27f",
+          "thumb": "thumbs/travel-postcards-05.png",
+          "thumbSha256": "5a1110ce03ba9e7081debfe8f2475a50af88a66157b08818f346f7422ac2e7b4",
+          "shape": "rect"
+        },
+        {
+          "id": "travel-postcards-06",
+          "label": "Travel memories",
+          "file": "travel-postcards-06.png",
+          "sha256": "bc112da74607bcdb63d9818ae0e42c1c16f00e16e3c208b1bc1581de88399fdd",
+          "thumb": "thumbs/travel-postcards-06.png",
+          "thumbSha256": "a9517e32ba3e9e7c2b6d851494b35a5330ae9eb47334823ef380811bb8e55c2f",
+          "shape": "rect"
+        }
+      ]
+    }
+  ]
+}

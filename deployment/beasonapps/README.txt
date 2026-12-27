@@ -4,7 +4,7 @@ Production Worker: beasonapps-publisher. Custom domain: https://beasonapps.com/.
 No framework build; node --test worker.test.mjs; Node 22+ for current Wrangler.
 Local preview and private editorial review: use preview.mjs in the original remediation task workspace, not this public Worker checkout.
 Public Worker never serves _editorial, review routes, source files or private evidence.
-All published assets are confined to public/studio, and the Worker uses the ASSETS binding.
+Published site assets live in public/studio; the FrameStory data-only catalog is in public/framestory. Both use the ASSETS binding.
 
 In the original remediation task workspace, to approve one article, review the draft and its evidence, verify screenshot labels,
 sources, device/build caveats, and applicable product facts. Then explicitly stage:
@@ -25,3 +25,9 @@ AdSense approval and future placement/consent remain separate owner checks.
 Legacy app privacy, terms, assets and app-ads.txt retain explicit redirects to the
 separate Phantom host. The separate Phantom GitHub Pages deployment is not published
 by the Worker command; its audit fixes are prepared in the staging snapshot only.
+
+FrameStory catalog: https://beasonapps.com/framestory/catalog.json
+Only catalog.json, covers/*.jpg, thumbs/*.png and versioned packs/*.zip are served.
+This path is intentionally excluded from the sitemap and carries X-Robots-Tag: noindex.
+Assets are original and verified by the Android client. Do not place reference screenshots, user project media, or source files under public/framestory.
+2026-12-27: published 12 packs (107 items); cloud-only Travel postcards pack confirms live refresh.
