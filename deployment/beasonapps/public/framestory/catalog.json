@@ -1143,6 +1143,282 @@
           "shape": "rect"
         }
       ]
+    },
+    {
+      "id": "editorial-botanical",
+      "title": "Watercolor botanicals",
+      "category": "Watercolor",
+      "kind": "sticker",
+      "version": 1,
+      "added": 104,
+      "cover": "covers/editorial-botanical.jpg",
+      "coverSha256": "fcdd324d59e76ff4a4776cfc527ed19d23f015ac35266d3bec2b94e6018e1695",
+      "archive": "packs/editorial-botanical-1.zip",
+      "sha256": "3f59b2c167d189dfc5ae09f96bf4e64f52d43bb893582acdbde76668b0a33633",
+      "bytes": 1613417,
+      "items": [
+        {
+          "id": "editorial-botanical-01",
+          "label": "White anemone",
+          "file": "editorial-botanical-01.png",
+          "sha256": "6dd107276b685fb9b6399eb4fe668fdbfeaf47ce4c13b0866641d2e9f4ab4b7a",
+          "thumb": "thumbs/editorial-botanical-01.png",
+          "thumbSha256": "663b1a13098e039af9da387a5b1c0f0f3cd11ed7a28c9da4cc35c502d6d47d53",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-botanical-02",
+          "label": "Blue cornflowers",
+          "file": "editorial-botanical-02.png",
+          "sha256": "c784fc5a5c49c7b2bcf1d53524c5d74f5529f5ebd3a9e087a3d6a69092082f35",
+          "thumb": "thumbs/editorial-botanical-02.png",
+          "thumbSha256": "008b7ab40c084392a6792ef1b0cfe0bdb96abba5913948cf2f28051ff06eac9a",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-botanical-03",
+          "label": "Apricot ranunculus",
+          "file": "editorial-botanical-03.png",
+          "sha256": "1606243422f1e958eafa025859fe14881a6121b05a886426a99f43e7caeadde4",
+          "thumb": "thumbs/editorial-botanical-03.png",
+          "thumbSha256": "a88bc8953a54a42e6c2170094c3353e72153293664592e53751500851e381624",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-botanical-04",
+          "label": "Eucalyptus",
+          "file": "editorial-botanical-04.png",
+          "sha256": "aed1f607d841cbb6aa554118e10dd516149b1960fab8d38cca9b852b97d75283",
+          "thumb": "thumbs/editorial-botanical-04.png",
+          "thumbSha256": "d1cc70c55edda009ac2c7e235b30b616278f43fbf843fcbee779da32f64d6e16",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-botanical-05",
+          "label": "Wildflower sprig",
+          "file": "editorial-botanical-05.png",
+          "sha256": "7faec1ba25d93b7ee18d190646c30b025b848ce5516f72af831cfb7b75e93515",
+          "thumb": "thumbs/editorial-botanical-05.png",
+          "thumbSha256": "7a265beb69f6ebcfa44f5e0cfd2d53ce265d70a73668de1e2ef2635038769727",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-botanical-06",
+          "label": "Botanical wreath",
+          "file": "editorial-botanical-06.png",
+          "sha256": "8029365954304e1aa602e88dedad6445738d0bcdf8ebe7d1ef71ae6fc730cb14",
+          "thumb": "thumbs/editorial-botanical-06.png",
+          "thumbSha256": "964928a9136618684051ffcf6fd0d6b8717b388fb04af21e68310e5ab1682393",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "id": "editorial-soft-3d",
+      "title": "Soft 3D everyday",
+      "category": "3D",
+      "kind": "sticker",
+      "version": 1,
+      "added": 103,
+      "cover": "covers/editorial-soft-3d.jpg",
+      "coverSha256": "531be4beba0908b26655190d3ea1e6045bf8e971b5936edd8ce0b5c97d29f072",
+      "archive": "packs/editorial-soft-3d-1.zip",
+      "sha256": "771a591b70ef1f638fe27c83a0560e0d0d236302810f1ff47c3fb66f4bcddee5",
+      "bytes": 1682148,
+      "items": [
+        {
+          "id": "editorial-soft-3d-01",
+          "label": "Ceramic latte",
+          "file": "editorial-soft-3d-01.png",
+          "sha256": "bd0ee8f3e0014e5fac1bf2636c52616ad6bc95200b29bb28962996dec33a4910",
+          "thumb": "thumbs/editorial-soft-3d-01.png",
+          "thumbSha256": "bf9dfbe9ad7d81f5e10e3fa536a41a4e41c5462ad7af14eb236afb5e2f351c75",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-soft-3d-02",
+          "label": "Golden croissant",
+          "file": "editorial-soft-3d-02.png",
+          "sha256": "1c594c1185c660af81afb9dc9796fef325fb3dba9682577271400de8022f3823",
+          "thumb": "thumbs/editorial-soft-3d-02.png",
+          "thumbSha256": "25c4d591c611930fe098e6593c276782efdb3c7e8be56f02049eaf2894fae045",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-soft-3d-03",
+          "label": "Pastel camera",
+          "file": "editorial-soft-3d-03.png",
+          "sha256": "0a2acefc78f748a2d6be9fe0263f354151ee661509f4af6b0e5fafc7a67cdb1f",
+          "thumb": "thumbs/editorial-soft-3d-03.png",
+          "thumbSha256": "1163dd1abbc896ef295df33fd05480874a6dd1b6a503bf36e64a7a35f8af8f6c",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-soft-3d-04",
+          "label": "Blush vase",
+          "file": "editorial-soft-3d-04.png",
+          "sha256": "0a1ee308cc8e9d74aae9608ff8cb47e39995213f16a964ba778cd902bda4d53e",
+          "thumb": "thumbs/editorial-soft-3d-04.png",
+          "thumbSha256": "4591c97a936e9cc6666c4d2ddd06ca21fd882b6b4be435fc9df312f90e054fd4",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-soft-3d-05",
+          "label": "Succulent",
+          "file": "editorial-soft-3d-05.png",
+          "sha256": "44573e7539ed8a3a0c0f590e262a59c160d48f29b1d293c21f6b31422a55cef8",
+          "thumb": "thumbs/editorial-soft-3d-05.png",
+          "thumbSha256": "a822ff34544aa621b3addb2fce213c9578820e065a969b0b1db811b3dd18318e",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-soft-3d-06",
+          "label": "Analog clock",
+          "file": "editorial-soft-3d-06.png",
+          "sha256": "cccc7a531f33dac0903d309d2235362ff68a1fdf3727e4b7e5b93e52c3b60752",
+          "thumb": "thumbs/editorial-soft-3d-06.png",
+          "thumbSha256": "e0e29cf57f3dbfacda3e560974b7a2e290bab75a8a26fc165eebf92b1c23411c",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "id": "editorial-paper-type",
+      "title": "Paper letters and numbers",
+      "category": "Alphabet",
+      "kind": "sticker",
+      "version": 1,
+      "added": 102,
+      "cover": "covers/editorial-paper-type.jpg",
+      "coverSha256": "f7900ca9f3ef3e64bd046861799d57f99ed18301d6f3b899dac8681698dd387f",
+      "archive": "packs/editorial-paper-type-1.zip",
+      "sha256": "01f9222a2eb5114dc6e920a5f72cd13069aaaa6b55e2652803269ec66df4e04c",
+      "bytes": 2261512,
+      "items": [
+        {
+          "id": "editorial-paper-type-01",
+          "label": "Paper A",
+          "file": "editorial-paper-type-01.png",
+          "sha256": "7b54f9b83129eea7f4b614bab37861ca5fde89526e8631f958b0027f38c68806",
+          "thumb": "thumbs/editorial-paper-type-01.png",
+          "thumbSha256": "795f19bddc49e9d0b8cce7c773930296f0f4081d37b78a229528bd79aab9effe",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-paper-type-02",
+          "label": "Paper B",
+          "file": "editorial-paper-type-02.png",
+          "sha256": "37dc18dbf577cb4ced1b5dd4cbb0cc5abb47d5fa1637b400b87d34b13453f5bb",
+          "thumb": "thumbs/editorial-paper-type-02.png",
+          "thumbSha256": "d7f8acb65ddc786eaf8e6ddc91b44127e513d34cc08d6eb054b6d6c3a3b79bb6",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-paper-type-03",
+          "label": "Paper C",
+          "file": "editorial-paper-type-03.png",
+          "sha256": "fad953bb97a6a79a17d33f43d419b3f9daaad9684489edc1dadc137eb25292a9",
+          "thumb": "thumbs/editorial-paper-type-03.png",
+          "thumbSha256": "bbcfd14a01731a2a6c18a821566d1a58d2f13d15fcabdffc79822a20f4f80e28",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-paper-type-04",
+          "label": "Paper 2",
+          "file": "editorial-paper-type-04.png",
+          "sha256": "3305f484a10728df6300a1d61b9d5f7a5f290903a16b52b3f1314a3f9995ff89",
+          "thumb": "thumbs/editorial-paper-type-04.png",
+          "thumbSha256": "675815c2745c6aa7fb502a6894302f26065659a044d20d66f513e3cf340dc25c",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-paper-type-05",
+          "label": "Paper 7",
+          "file": "editorial-paper-type-05.png",
+          "sha256": "cf8345310e919630a10ab8cddc684b7520a991df22001c74ddcba9f4d4980bc8",
+          "thumb": "thumbs/editorial-paper-type-05.png",
+          "thumbSha256": "f17105dd195507d9d9e720bb9c41a00bbad21908fbec340d28401ab76e9045e0",
+          "shape": "rect"
+        },
+        {
+          "id": "editorial-paper-type-06",
+          "label": "Paper D",
+          "file": "editorial-paper-type-06.png",
+          "sha256": "8f78846462fad7e3f95d174dc14f24e560174789b47d47fda3c8a075c40e1987",
+          "thumb": "thumbs/editorial-paper-type-06.png",
+          "thumbSha256": "dd523d73c94104ebdd8a313a7a3514f8b6ea665968022e0048a3206e8b12731c",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "id": "editorial-scrapbook-frames",
+      "title": "Scrapbook paper frames",
+      "category": "Torn Paper",
+      "kind": "frame",
+      "version": 1,
+      "added": 101,
+      "cover": "covers/editorial-scrapbook-frames.jpg",
+      "coverSha256": "81b69e05b3a1cfcd8ff303fc11e948a41a75b2c74b54fa224b7a13710a42e8dd",
+      "archive": "packs/editorial-scrapbook-frames-1.zip",
+      "sha256": "1da073d3d3830162d26742353db53ee93f75c039ff79de66411e731d210fafad",
+      "bytes": 1495288,
+      "items": [
+        {
+          "id": "editorial-scrapbook-frames-01",
+          "label": "Handmade paper",
+          "file": "editorial-scrapbook-frames-01.png",
+          "sha256": "56c52d7d40d79020b10f0821f94009e3c436475e34d38bd92f598655fdfb1eab",
+          "thumb": "thumbs/editorial-scrapbook-frames-01.png",
+          "thumbSha256": "08af71dcdabfadf6d4e81b1a06f29be2a62fb0a703e15ea91108bb587b8871a1",
+          "shape": "double"
+        },
+        {
+          "id": "editorial-scrapbook-frames-02",
+          "label": "Gingham tape",
+          "file": "editorial-scrapbook-frames-02.png",
+          "sha256": "d8e53dc55bfe6b916e08bbc513e91f3aca65f42c55ca61e5c64ec53930971d52",
+          "thumb": "thumbs/editorial-scrapbook-frames-02.png",
+          "thumbSha256": "0af8714ca440e7d325982f35cf1a87a18a7c189f7ba5f949171c1d3242529d8a",
+          "shape": "double"
+        },
+        {
+          "id": "editorial-scrapbook-frames-03",
+          "label": "Vintage film",
+          "file": "editorial-scrapbook-frames-03.png",
+          "sha256": "55fe21134e3a7cc1ae43bf88560a825398dca8fddd22999d2a416f6e6a2fef21",
+          "thumb": "thumbs/editorial-scrapbook-frames-03.png",
+          "thumbSha256": "b57f2ceb6a23bebea602be4480f4b2adeeced5b85e092addb34445fd637f9c39",
+          "shape": "double"
+        },
+        {
+          "id": "editorial-scrapbook-frames-04",
+          "label": "Scalloped linen",
+          "file": "editorial-scrapbook-frames-04.png",
+          "sha256": "bada8d01694f7ff7002522194971270770c2891d9b31ebaf95812bf9109e527c",
+          "thumb": "thumbs/editorial-scrapbook-frames-04.png",
+          "thumbSha256": "4d459e2638a6845b798a26a1a4df447ccb694101f179b20ca9f7c2ffb320b595",
+          "shape": "double"
+        },
+        {
+          "id": "editorial-scrapbook-frames-05",
+          "label": "Blue watercolor",
+          "file": "editorial-scrapbook-frames-05.png",
+          "sha256": "75bf35a22d539a14b6611affd348c8903458e5eefccd9513e28e8a6fcb40bdaf",
+          "thumb": "thumbs/editorial-scrapbook-frames-05.png",
+          "thumbSha256": "223ed7b293a0513ce5db0e14135e5db192549a81a994334f215bafbf06f063a0",
+          "shape": "double"
+        },
+        {
+          "id": "editorial-scrapbook-frames-06",
+          "label": "Ivory instant frame",
+          "file": "editorial-scrapbook-frames-06.png",
+          "sha256": "fc96eb24c22edf6c89e35c04e1fda614f229e26acf23e89f79619c4a9d3c9969",
+          "thumb": "thumbs/editorial-scrapbook-frames-06.png",
+          "thumbSha256": "e052e2408feab021dc19a5cd0c6defe9a2a885baa5f24cae958bd8dd71450d5b",
+          "shape": "polaroid"
+        }
+      ]
     }
   ]
 }

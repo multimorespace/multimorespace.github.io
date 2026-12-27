@@ -31,3 +31,4 @@ Only catalog.json, covers/*.jpg, thumbs/*.png and versioned packs/*.zip are serv
 This path is intentionally excluded from the sitemap and carries X-Robots-Tag: noindex.
 Assets are original and verified by the Android client. Do not place reference screenshots, user project media, or source files under public/framestory.
 2026-12-27: published 12 packs (107 items); cloud-only Travel postcards pack confirms live refresh.
+2026-12-27: added four original online-only editorial packs, 24 independent transparent PNG stickers/frame overlays; total 16 packs/131 items. Worker version d195bc04-0d22-4c46-943b-fe1eecd14c90. Previous version 29eecd1c-74a2-43cf-9cb8-8156bbe112e4.

@@ -99,8 +99,8 @@ test('FrameStory complete published catalog is content-addressed and contains no
  const expected=new Set(['catalog.json']);
  const hash=b=>createHash('sha256').update(b).digest('hex');
  assert.equal(catalog.schema,1);
- assert.equal(catalog.packs.length,12);
- assert.equal(catalog.packs.reduce((n,p)=>n+p.items.length,0),107);
+ assert.equal(catalog.packs.length,16);
+ assert.equal(catalog.packs.reduce((n,p)=>n+p.items.length,0),131);
  assert.equal(new Set(catalog.packs.map(p=>p.id)).size,catalog.packs.length);
  for(const p of catalog.packs){
   const cover=await readFile(new URL(p.cover,root));assert.equal(hash(cover),p.coverSha256);expected.add(p.cover);
