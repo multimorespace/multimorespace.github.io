@@ -171,3 +171,20 @@ footer { width:min(calc(100% - 40px),var(--max)); margin:auto; padding:45px 0; b
 .localized:lang(ko) { word-break:keep-all; overflow-wrap:anywhere; }
 .localized .feature-copy { grid-template-columns:repeat(2,minmax(0,1fr)); }
 @media(max-width:760px) { .seo-grid,.localized .feature-copy { grid-template-columns:1fr; } .seo-section { padding:44px 0; } .localized .hero { grid-template-columns:1fr; } }
+
+
+/* Optional, official Telegram-channel download; the Google Play CTA stays primary. */
+.channel-download { margin-top:24px; padding:20px 22px; border:1px solid var(--line); border-radius:18px; background:#fff; max-width:640px; }
+.channel-download .channel-label { margin:0 0 6px; color:var(--muted); font-size:.76rem; font-weight:700; }
+.channel-download h2 { margin:0 0 8px; font-size:1.22rem; line-height:1.25; letter-spacing:-.025em; }
+.channel-download .channel-description { margin:0 0 9px; color:var(--muted); font-size:.85rem; line-height:1.55; }
+.channel-version { margin:0 0 12px; font-size:.79rem; font-weight:700; color:var(--ink); }
+.channel-download .channel-button { min-height:46px; color:var(--ink); font-size:.88rem; box-shadow:none; }
+.channel-checksum { margin-top:12px; font-size:.75rem; color:var(--muted); }
+.channel-checksum summary { cursor:pointer; }
+.channel-checksum code { display:block; margin-top:6px; overflow-wrap:anywhere; line-height:1.45; color:var(--ink); }
+.channel-download .channel-warning { margin:10px 0 0; color:var(--muted); font-size:.76rem; line-height:1.52; }
+@media(max-width:680px) {
+  .channel-download { padding:16px; margin-top:20px; }
+  .channel-download .channel-button { width:100%; }
+}
