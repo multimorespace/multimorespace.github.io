@@ -3,7 +3,7 @@ const form = document.getElementById('support-form');
 function prepareSupportReport(form) {
   const data = new FormData(form);
   return {
-    subject: 'Phantom support: ' + data.get('topic'),
+    subject: 'Dual Apps support: ' + data.get('topic'),
     body: [
       'Topic: ' + data.get('topic'),
       'Device / Android: ' + (data.get('device') || 'Not provided'),
